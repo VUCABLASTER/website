@@ -69,7 +69,8 @@
   "67": "https://open.spotify.com/episode/0vEdFAzFnJN0F4zGw1quYo",
   "68": "https://open.spotify.com/episode/75RieXBGbd9wE7hI4kGViq",
   "69": "https://open.spotify.com/episode/4bA4BZtxN5NWfrjuJZOiBT",
-  "70": "https://open.spotify.com/episode/2rHaqehmMI1OzJJJwE4lIa"
+  "70": "https://open.spotify.com/episode/2rHaqehmMI1OzJJJwE4lIa",
+  "71": "https://open.spotify.com/episode/7G578Gp47UAudu2R8s4rtT"
  },
  "amazon": {
   "1": "https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/episodes/42ba516f-c23b-451b-955f-fa3f268baffd",
@@ -141,7 +142,8 @@
   "67": "https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/episodes/d3b968be-8e01-4128-8efa-5c3f7d606a92",
   "68": "https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/episodes/96e8623b-99dd-4a08-b027-3412f6ba7a5c",
   "69": "https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/episodes/b9a2d972-7b33-4398-90ad-2fbf80bd39b1",
-  "70": "https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/episodes/36d53744-59be-414d-9eac-2c2ac533aa1c"
+  "70": "https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/episodes/36d53744-59be-414d-9eac-2c2ac533aa1c",
+  "71": "https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/episodes/3fcde8af-5412-4169-a9ee-69abf135ca08"
  },
  "apple": {
   "1": "https://podcasts.apple.com/de/podcast/1-intro-working-out-loud/id1541461336",
@@ -285,6 +287,7 @@
   "67": "https://www.deezer.com/episode/967223141",
   "68": "https://www.deezer.com/episode/967768841",
   "69": "https://www.deezer.com/episode/968314261",
-  "70": "https://www.deezer.com/episode/969183831"
+  "70": "https://www.deezer.com/episode/969183831",
+  "71": "https://www.deezer.com/episode/970830211"
  }
 }
