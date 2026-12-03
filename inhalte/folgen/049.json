@@ -1,8 +1,9 @@
 {
   "nummer": 49,
-  "titel": "#49 Emotionen und Energie in Unternehmen - mit Dr. Nico Rose",
+  "titel": "Nico Rose: Emotionen im Job steuern statt unterdrücken",
   "gast": "Dr. Nico Rose",
   "rolle": "Psychologe",
+  "teaser": "Wie Gefühle, Energie und persönliche Stärken unsere Zusammenarbeit prägen.",
   "staffel": "",
   "hauptwert": "verbindend",
   "nebenwerte": [
@@ -13,7 +14,8 @@
     "Emotionale Selbstregulation ist wichtig und lässt sich lernen.",
     "Wer seine Stärken gezielt einsetzt, erlebt mehr Flow und Sinn."
   ],
-  "teaser": "Wie Gefühle, Energie und persönliche Stärken unsere Zusammenarbeit prägen.",
   "hinweis": "",
-  "geprueft": false
+  "geprueft": false,
+  "link_spotify": "",
+  "link_amazon": ""
 }

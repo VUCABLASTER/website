@@ -1,8 +1,9 @@
 {
   "nummer": 39,
-  "titel": "#39 Humanized Work mit Heike Bruch",
+  "titel": "Heike Bruch: Warum Teams an Energie scheitern, nicht an Können",
   "gast": "Heike Bruch",
   "rolle": "",
+  "teaser": "Warum New Work ohne New Culture zur Beschleunigungsfalle werden kann.",
   "staffel": "",
   "hauptwert": "verbindend",
   "nebenwerte": [],
@@ -10,7 +11,8 @@
     "Ohne neue Kultur kann New Work zur Erschöpfung führen.",
     "Unternehmen können gezielt verhindern, in negative Energie zu geraten."
   ],
-  "teaser": "Warum New Work ohne New Culture zur Beschleunigungsfalle werden kann.",
   "hinweis": "",
-  "geprueft": false
+  "geprueft": false,
+  "link_spotify": "",
+  "link_amazon": ""
 }
