@@ -7,8 +7,12 @@
   "staffel": "",
   "hauptwert": "mutig",
   "nebenwerte": [],
-  "key_learnings": [],
-  "hinweis": "Automatischer Entwurf aus Titel und Shownotes. Bitte prüfen und ergänzen (Rolle, Werte, Key Learnings).",
+  "key_learnings": [
+    "Setze Ziele als Fragen, um Erfahrungen zu sammeln.",
+    "Erkenne den Unterschied zwischen Type eins und zwei Spaß.",
+    "Lerne durch Scheitern und nutze es als Chance."
+  ],
+  "hinweis": "Automatischer Entwurf aus Titel und Shownotes. Bitte prüfen und ergänzen (Rolle, Werte, Key Learnings (automatisch aus dem Transkript erzeugt, bitte gegenlesen)).",
   "geprueft": false,
   "link_spotify": "",
   "link_amazon": "",
