@@ -198,6 +198,12 @@
     </div>
     <figure class="print print--cover">
       <div class="photo"><picture><source srcset="assets/img/vuca-blaster-motiv.webp" type="image/webp"><img src="assets/img/vuca-blaster-motiv.jpg" alt="Illustration einer VUCA Blasterin mit Kopfhörern und Mikrofon, daneben die Worte Mut, Neugier, Zuversicht" width="900" height="900" loading="lazy" decoding="async"></picture></div>
+    </figure>
+    <figure class="print print--trailer" style="margin-top:28px">
+      <div class="photo" style="position:relative;aspect-ratio:16/9;background:#161414">
+        <button type="button" class="video" data-id="iPWH-e8OTxs" data-title="VUCA BLASTER – Die Welt ist komplex. Wir sehen darin Gestaltungsraum." aria-label="Video VUCA BLASTER – Die Welt ist komplex. Wir sehen darin Gestaltungsraum. laden und abspielen" style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#161414 url(https://i.ytimg.com/vi/iPWH-e8OTxs/hqdefault.jpg) center/cover no-repeat"><span style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:auto;border-radius:50%;background:#7AE7F2;color:#161414;font-size:22px">▶</span></button>
+      </div>
+      <figcaption style="margin-top:10px;font-weight:600;font-size:15px;line-height:1.3">VUCA BLASTER – Die Welt ist komplex. Wir sehen darin Gestaltungsraum.</figcaption>
     </figure>  </div>
 </section>
 
@@ -255,5 +261,18 @@
 </footer>
 
 </div>
+<script>
+document.querySelectorAll("button.video[data-id]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(btn.dataset.id) + "?autoplay=1";
+    f.title = btn.dataset.title;
+    f.allow = "accelerometer; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0";
+    btn.replaceWith(f);
+  });
+});
+</script>
 </body>
 </html>
