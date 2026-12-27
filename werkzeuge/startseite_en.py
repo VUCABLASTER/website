@@ -221,7 +221,7 @@ def schreiben(site, daten=DATEI):
     titel = 'VUCA Blaster – Podcast on courage, change and room to shape'
     doc = (head(titel, '../', BASE_URL + 'en/', MAIN_JS, lang='en', alternates=(BASE_URL, BASE_URL + 'en/'))
            + header('../', lang='en', alt='../')
-           + body + '\n' + footer('../', 'en') + skripte + '</body>\n</html>\n')
+           + body + '\n' + footer('../', 'en', alt='../') + skripte + '</body>\n</html>\n')
     ziel = site / 'en'
     ziel.mkdir(parents=True, exist_ok=True)
     (ziel / 'index.html').write_text(doc, encoding='utf-8')
