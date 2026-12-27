@@ -43,7 +43,8 @@
       "An error culture needs psychological safety: admitting mistakes without negative consequences.",
       "Leaders must go first and openly share their own mistakes.",
       "Get started with a ten-minute mistake round in existing meetings or retros."
-    ]
+    ],
+    "rolle": "Leads error culture at Airbus, organizer of Fuckup Nights Hamburg"
   },
   "6": {
     "titel": "The Verwaltungsrebellen: An Interview",
@@ -52,7 +53,8 @@
       "Public administration and companies face the same issues: home office, silos, shortage of skilled workers.",
       "Courage is a social phenomenon: create an environment in which people encourage each other.",
       "Start small, find allies and, if necessary, apologise afterwards."
-    ]
+    ],
+    "rolle": "Founders of Verwaltungsrebellen"
   },
   "7": {
     "titel": "Agile Coaching with Empathy and Enthusiasm: From I to We",
@@ -61,7 +63,8 @@
       "Empathy is the key for agile coaches, not the standard method.",
       "Self-organised communities need a clear purpose and ground rules, otherwise they fall apart.",
       "Focus your energy on the willing; their momentum pulls others along."
-    ]
+    ],
+    "rolle": "Agile coach"
   },
   "8": {
     "titel": "New Work and Education: What Kind of Education Does the New World of Work Need? with Rona van der Zander",
@@ -70,7 +73,8 @@
       "Teachers become coaches who support learners through projects.",
       "Schools and universities tend to train soft skills out of people rather than foster them.",
       "Adaptability and self-knowledge will count for more in the future than certificates."
-    ]
+    ],
+    "rolle": "Keynote speaker, founder"
   },
   "9": {
     "titel": "Theory U at the Conversation Café",
@@ -88,7 +92,8 @@
       "Without enthusiasm there is no innovation; processes alone are not enough.",
       "Flow needs time and calm; multitasking and full calendars reduce performance.",
       "Your sense of purpose may change; pressure around purpose blocks."
-    ]
+    ],
+    "rolle": "Founder, speaker, author"
   },
   "11": {
     "titel": "New Work Also Needs a New Pay Dialogue, with Britta Redmann and Nadine Nobile",
@@ -97,7 +102,8 @@
       "With New Pay, the path matters: develop the pay system participatively, in a way that fits the organisation.",
       "Self-organisation does not mean no rules, but rules that support autonomy.",
       "Pay is more than money: time, freedom and further training count too."
-    ]
+    ],
+    "rolle": "New Work experts"
   },
   "12": {
     "titel": "VUCA Blaster Meets the f:empowher Podcast: An Exchange on the VUCA World",
@@ -106,7 +112,8 @@
       "The Cynefin model shows: in complex situations, experimenting in a diverse team helps.",
       "Diverse teams are a must in the VUCA world, not a nice-to-have.",
       "Courage grows through confidence and an appreciative environment."
-    ]
+    ],
+    "rolle": "Host of the f:empowher podcast"
   },
   "13": {
     "titel": "New Leadership in a Double Act: What Makes Good Leadership? with Hans Piechatzek and Ralf Stehmann",
@@ -115,7 +122,8 @@
       "Good leadership responds to the situation and creates a framework in which potential can grow.",
       "Vision and values need role models: leaders must live what they demand.",
       "More autonomy increases psychological pressure; leadership must absorb it."
-    ]
+    ],
+    "rolle": "Leaders"
   },
   "14": {
     "titel": "New Work at the Federal Foreign Office and in the Federal Government, with Karlfried Bergner",
@@ -124,7 +132,8 @@
       "Agile work is iterative: deliver something visible early and correct quickly instead of aiming for perfection.",
       "Convincing people works through experiencing low-threshold methods, not through orders from above.",
       "Methods are tools; context and values decide, and not every method fits."
-    ]
+    ],
+    "rolle": "Head of the Leadership Competence Center, Federal Foreign Office"
   },
   "15": {
     "titel": "Reframing VUCA Positively: Which Strategies Can Help You? with Arndt Pechstein",
@@ -149,7 +158,8 @@
     "teaser": "A roadmap through the VUCA world: how we actively shape change and the future.",
     "learnings": [
       "Change begins with your own open and confident attitude."
-    ]
+    ],
+    "rolle": "Agile coach and author"
   },
   "18": {
     "titel": "The Next Big Thing: The Metaverse. What Is It, and What Potential Does It Hold for the Future? with Gerhard Schröder",
@@ -158,7 +168,8 @@
       "The metaverse is an interface system for identity and payment across platforms.",
       "The metaverse is not the same as Meta; several platforms compete, and market power decides.",
       "Companies should build platform-neutral 3D content now."
-    ]
+    ],
+    "rolle": "KreativeKommunikationsKonzepte GmbH"
   },
   "19": {
     "titel": "Modern Project Management, with Chris Schiebel",
@@ -167,7 +178,8 @@
       "Good projects rest on good relationships; humanity comes before pure efficiency.",
       "Lifecycle thinking: understand value creation from end to end, not just your own slice.",
       "Pragmatism over dogma: most projects are already hybrid."
-    ]
+    ],
+    "rolle": "Mental fitness trainer and coach for modern project management"
   },
   "20": {
     "titel": "Positive Leadership, with Christian Thiele",
@@ -176,7 +188,8 @@
       "PERMA describes well-being: Positivity, Engagement, Relationships, Meaning, Accomplishment.",
       "The brain prefers negatives; as a rule of thumb, four to five acknowledgements for every criticism.",
       "Knowing and using your strengths promotes flow."
-    ]
+    ],
+    "rolle": "Host of \"Positiv Führen\""
   },
   "21": {
     "titel": "New Work, with Gabriel Rath",
@@ -185,7 +198,8 @@
       "New Work means working in a self-determined way: experiment, share knowledge, network.",
       "Pay attention to your personal energy budget: choose tasks that give you energy.",
       "Freedom comes with responsibility; if you are dissatisfied, change something or leave."
-    ]
+    ],
+    "rolle": "Host of \"New Work Chat\""
   },
   "22": {
     "titel": "Spiral Dynamics with Patric Hohl",
@@ -220,7 +234,8 @@
       "Agile needs answers for large organisations: how do 500 teams work together?",
       "unFIX is a pattern library, like Lego, not a framework: everything is optional.",
       "Start organisational change with small experiments, such as a guild or a forum."
-    ]
+    ],
+    "rolle": "Author (Management 3.0, unFIX)"
   },
   "26": {
     "titel": "Agile, with Patrick Lehmhecker",
@@ -229,7 +244,8 @@
       "Agile means that the people doing the work organise themselves.",
       "Agile does not mean without a plan: have a plan and respond to change.",
       "The retrospective is the most effective agile tool and fits almost anywhere."
-    ]
+    ],
+    "rolle": "Product manager"
   },
   "27": {
     "titel": "Curiosity in Companies, with Carl Naughton",
@@ -238,7 +254,8 @@
       "Professional curiosity has four dimensions: joy of discovery, drive from knowledge gaps, openness to other ideas, tolerance for tension.",
       "Those who collect questions rather than answers stay curious, for example with the Question Formulation Technique.",
       "A new technique changes how we think; mindset follows practice."
-    ]
+    ],
+    "rolle": "Curiosity researcher"
   },
   "28": {
     "titel": "Change Starts With You, with Arndt Brandenberg",
@@ -247,14 +264,16 @@
       "Change succeeds with four elements: leadership, a systemic approach, resources and measuring impact.",
       "Companies are systems, not machines: first understand the underlying mental patterns.",
       "Change begins with yourself: measure in small steps, learn, improve."
-    ]
+    ],
+    "rolle": "Change management expert"
   },
   "29": {
     "titel": "Courage in Companies, with Patrick Herrmann",
     "teaser": "What courage is, why it matters so much in companies and how it can be trained.",
     "learnings": [
       "Courage matters in companies – and it can be trained."
-    ]
+    ],
+    "rolle": "Host of \"Mutstifter\""
   },
   "30": {
     "titel": "Self-Organisation, with Lennart Keil",
@@ -333,7 +352,8 @@
     "learnings": [
       "'Sense and respond' beats introducing frameworks blindly.",
       "Dedicated time is a key tool for shaping culture."
-    ]
+    ],
+    "rolle": "Culture and change experts"
   },
   "39": {
     "titel": "Heike Bruch: Why Teams Fail on Energy, Not on Ability",
@@ -349,7 +369,8 @@
     "learnings": [
       "Culture must be lived every day, not only in workshops.",
       "Pause again and again and ask yourself: 'What are we doing right now?'"
-    ]
+    ],
+    "rolle": "Change experts"
   },
   "41": {
     "titel": "Value-Based Leadership, with Mira Koglin",
@@ -376,7 +397,8 @@
       "Shape the future instead of leaving the responsibility for it to others.",
       "Mindstates such as openness, curiosity and optimism can be practised: yes-and, may instead of must, gratitude.",
       "An experimentation culture rewards the courage to try, not the loudest sceptic."
-    ]
+    ],
+    "rolle": "Futurist, Google's first Chief Innovation Evangelist"
   },
   "44": {
     "titel": "Innovation Flywheel, with Dennis Niederhagen",
@@ -385,7 +407,8 @@
       "Innovation happens in product, process and business model; Germany is strong on product.",
       "The innovator's dilemma: successful companies are reluctant to cannibalise their core business, as Nokia and Kodak show.",
       "A flywheel makes a business model self-reinforcing; openness and broken-up silos are part of it."
-    ]
+    ],
+    "rolle": "Founder of the DigitalValley platform"
   },
   "45": {
     "titel": "Vision of the Future, with Carsten Fuchs",
@@ -411,7 +434,8 @@
       "Clarify conflicts early, before they escalate; between retro and mediation there is often a missing format.",
       "Understand before you solve: understanding comes first, for example with restorative circles.",
       "Conflicts often arise from different strategies for the same need."
-    ]
+    ],
+    "rolle": "Co-author of the \"Conflict Culture Playbook\""
   },
   "48": {
     "titel": "Change Begins in Conversation, with Marie-Theres Braun",
@@ -420,7 +444,8 @@
       "Communication often decides whether a change project succeeds or fails.",
       "With the right inner attitude, you really reach people.",
       "Simple techniques help you bring others along straight away."
-    ]
+    ],
+    "rolle": "Communication expert"
   },
   "49": {
     "titel": "Nico Rose: Managing Emotions at Work Instead of Suppressing Them",
@@ -429,7 +454,8 @@
       "Emotions often pass unconsciously onto entire teams.",
       "Emotional self-regulation is important and can be learned.",
       "Those who use their strengths deliberately experience more flow and meaning."
-    ]
+    ],
+    "rolle": "Psychologist"
   },
   "50": {
     "titel": "Anniversary Episode, with Sebastian & Manuel",
@@ -447,7 +473,8 @@
       "Appreciation in everyday life is decisive.",
       "Leaders play a central role in inclusion.",
       "Small gestures sometimes move more than large programmes."
-    ]
+    ],
+    "rolle": "Diversity consultant, founder of Synergy Consult"
   },
   "52": {
     "titel": "Effective Leadership, with Paula Brandt",
@@ -456,7 +483,8 @@
       "Calm is not withdrawal; it is a sign of leadership strength.",
       "Attitude creates trust, even without hierarchies.",
       "Impact counts for more today than performance alone."
-    ]
+    ],
+    "rolle": "Entrepreneur, bestselling author"
   },
   "53": {
     "titel": "AI Meets Work Culture, with Chris Schulz",
@@ -465,7 +493,8 @@
       "Introducing AI is always also a culture and change topic.",
       "Leaders can give orientation.",
       "'The AI train has left' is a myth."
-    ]
+    ],
+    "rolle": "Co-founder of SUPYOU Consulting, board member of Bundesverband New Work"
   },
   "54": {
     "titel": "Resilience Through Agile and Lean, with Kristian Schweitzer",
@@ -474,7 +503,8 @@
       "Clear prioritisation, focus and structure create psychological safety.",
       "Retrospectives and reflection are real resilience factors.",
       "Pragmatic lean principles help in dealing with change."
-    ]
+    ],
+    "rolle": "Lean and agile coach"
   },
   "55": {
     "titel": "Why Resolutions Fail: The Psychology of Effective Change, with Prof. Axel Koch",
@@ -483,7 +513,8 @@
       "Willpower is overrated.",
       "Relapses are not failure; they are part of the process.",
       "Relapse management is an effective technique for lasting change."
-    ]
+    ],
+    "rolle": "Psychologist, expert in change psychology"
   },
   "56": {
     "titel": "Unconditional Optimism: Jonas Deichmann on Courage, Habits and the Right Environment",
@@ -492,7 +523,9 @@
       "Optimism is mental strength, not naivety.",
       "Consistency beats talent.",
       "Break big goals down into small stages."
-    ]
+    ],
+    "rolle": "Extreme athlete",
+    "staffel": "optimismus"
   },
   "57": {
     "titel": "Optimism and Why Knowledge Is Overrated, with Thomas de Nocker",
@@ -501,7 +534,9 @@
       "Knowledge is often overrated.",
       "'80 is the new 100': move on from perfectionism.",
       "Effectuation: acting with what you have."
-    ]
+    ],
+    "rolle": "Professor, ultra-triathlete and consultant",
+    "staffel": "optimismus"
   },
   "58": {
     "titel": "Courage and Entrepreneurship, with Thomas Hoppe",
@@ -510,7 +545,8 @@
       "Founding needs a clear goal, perseverance and a strong network.",
       "Setbacks are part of it; a better error culture helps.",
       "AI and digitalisation open up new opportunities for founders."
-    ]
+    ],
+    "rolle": "Entrepreneur and author of \"Made in Germany\""
   },
   "59": {
     "titel": "Why Courage Begins with Small Steps, with Jennifer Wendland",
@@ -519,7 +555,9 @@
       "With good preparation, hardly any courage is needed in the decisive moment.",
       "The comfort zone can be shifted in small steps.",
       "Companies can learn a lot about psychological safety from freediving."
-    ]
+    ],
+    "rolle": "Freediver and world champion",
+    "staffel": "mut"
   },
   "60": {
     "titel": "Courageous or Just Comfortable? What We Get Wrong About Generations, with Rüdiger Maas",
@@ -528,7 +566,9 @@
       "Demands are not automatically courageous.",
       "Younger people partly view work differently; that is not the same as being lazy.",
       "Companies should take young employees seriously without trying to please them in everything."
-    ]
+    ],
+    "rolle": "Generations researcher",
+    "staffel": "mut"
   },
   "61": {
     "titel": "Courage Without Overcoming Fear, with Dr. Maja Storch",
@@ -537,7 +577,9 @@
       "Courage does not mean fighting down your fear.",
       "The unconscious shapes our decisions more than we think.",
       "Good ideas do not always come from long deliberation."
-    ]
+    ],
+    "rolle": "Psychologist",
+    "staffel": "mut"
   },
   "62": {
     "titel": "Why Real Courage Begins with Congruence, with Claudia Jahn",
@@ -546,7 +588,9 @@
       "Truly courageous people often do not feel courageous at all.",
       "'How do I come across?' may be the wrong question.",
       "Courage begins with congruence, not with overcoming yourself."
-    ]
+    ],
+    "rolle": "Actress, speaker, executive coach",
+    "staffel": "mut"
   },
   "63": {
     "titel": "Anne Kühl: Silence in Meetings – What Lies Behind It",
