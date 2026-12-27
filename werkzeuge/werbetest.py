@@ -74,8 +74,10 @@ def _banner(pre, cfg, f, v, bild=None, hidden=True, zustand=''):
 </aside>'''
 
 
-def banner_html(pre):
-    """Alle Varianten (versteckt) für eine Seite; leer, wenn der Test aus ist."""
+def banner_html(pre, lang='de'):
+    """Alle Varianten (versteckt) für eine Seite; leer, wenn der Test aus ist. Auf englischen Seiten nie."""
+    if lang == 'en':
+        return ''
     cfg = laden()
     if not aktiv(cfg):
         return ''
@@ -86,7 +88,9 @@ def banner_html(pre):
     return f'<div class="ad-test-platz" data-zaehler="{esc(cfg["goatcounter"])}" data-fassung="{esc(f["version"])}">{teile}</div>\n'
 
 
-def skript(pre):
+def skript(pre, lang='de'):
+    if lang == 'en':
+        return ''
     if laden() and fassung(laden()).get('stil') == 'postit':
         return ''
     return f'<script src="{pre}assets/js/werbetest.js?v={version("js/werbetest.js")}" defer></script>\n' if aktiv() else ''

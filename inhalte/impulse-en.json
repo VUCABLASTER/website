@@ -1,0 +1,48 @@
+{
+  "_hinweis": "Englische Übersetzungen der Impulse. Status: Entwurf, nicht freigegeben. Zitate sind Übersetzungen aus dem deutschen Original (Original steht in inhalte/impulse/<slug>.json).",
+  "alpay-efe-kreativer-werden": {
+    "titel": "Want to be more creative? Do it differently!",
+    "rolle": "Painter and art creator",
+    "learning": "Take something from your everyday life and do it in a completely different way: a different order, a different approach, different tools."
+  },
+  "anne-kuehl-nie-wieder-nuscheln": {
+    "titel": "Never mumble again? Try this speech trick!",
+    "rolle": "Certified speaker and speech coach",
+    "learning": "A small warm-up exercise for your mouth and your voice."
+  },
+  "antonia-ruede-passul-nicht-bereit": {
+    "titel": "Not ready? Doesn't matter!",
+    "rolle": "Professional slackliner and speaker",
+    "learning": "Say yes, learn on the way, even if you don't feel ready."
+  },
+  "christine-thuermer-leicht-unterwegs": {
+    "titel": "The great luxury: what you don't have to carry",
+    "rolle": "Long-distance hiker and non-fiction author",
+    "learning": "The greatest luxury is not what you carry with you, but what you don't have to carry."
+  },
+  "claudia-jahn-echte-stimme": {
+    "titel": "This trick helps you find your real voice!",
+    "rolle": "Actress, voice artist and executive coach",
+    "learning": "Find your personal pitch, the one where you speak relaxed and naturally."
+  },
+  "gigerenzer-risikokompetenz": {
+    "titel": "18% more risk? How numbers mislead us",
+    "rolle": "Director of the Harding Center for Risk Literacy, decision and risk researcher",
+    "learning": "How you can learn to live with uncertainty."
+  },
+  "gunther-schmidt-ziele": {
+    "titel": "Why you don't have to reach your goals",
+    "rolle": "Specialist in psychosomatic medicine and psychotherapy, founder of the Milton Erickson Institute Heidelberg",
+    "learning": "Goals should above all do one thing: get us moving."
+  },
+  "knacki-deuser-humor-im-business": {
+    "titel": "Humor at work: competence first, then comedy",
+    "rolle": "Comedian, keynote speaker and business coach",
+    "learning": "Stay on your topic, show your competence first, and only then be friendly. A smile makes the impression stick."
+  },
+  "lukas-irmler-60-sekunden": {
+    "titel": "60 seconds against stress?",
+    "rolle": "Professional slackliner and speaker",
+    "learning": "Smile in the mud: 60 seconds, and your brain thinks everything is fine."
+  }
+}

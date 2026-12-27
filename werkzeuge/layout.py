@@ -42,7 +42,29 @@ def leiste(pre):
     )
 
 
-def nav_items(pre):
+# Texte der Sprachversionen. Deutsch ist die Standardfassung; Englisch liegt unter /en/.
+TEXTE = {
+    'de': {'skip': 'Zum Inhalt springen', 'nav': 'Hauptnavigation', 'folgen': 'Alle Folgen', 'impulse': 'Impulse',
+           'ueber': 'Über uns', 'gast': 'Für Gäste', 'kontakt': 'Kontakt', 'aktuell': 'Aktuelle Folge',
+           'claim': 'Die Welt ist komplex. Wir sehen darin Gestaltungsraum.'},
+    'en': {'skip': 'Skip to content', 'nav': 'Main navigation', 'folgen': 'All episodes', 'impulse': 'Impulses',
+           'ueber': 'About us', 'gast': 'For guests', 'kontakt': 'Contact', 'aktuell': 'Latest episode',
+           'claim': 'The world is complex. We see room to shape it.'},
+}
+
+
+def nav_items(pre, lang='de'):
+    if lang == 'en':
+        # `pre` ist der Weg von der aktuellen Datei zur Wurzel; die englische Fassung liegt unter en/.
+        lr = pre + 'en/'
+        t = TEXTE['en']
+        erster = (f'<a href="{lr}folgen/">{t["folgen"]}</a>' if ARCHIV_VERLINKT
+                  else f'<a href="{lr}#aktuell">{t["aktuell"]}</a>')
+        return f'''      <li>{erster}</li>
+      <li><a href="{lr}impulse/">{t["impulse"]}</a></li>
+      <li><a href="{lr}#ueber-uns">{t["ueber"]}</a></li>
+      <li class="guest-li"><a class="guest-note" href="{lr}#kontakt">{t["gast"]}</a></li>
+      <li><a href="{lr}#kontakt">{t["kontakt"]}</a></li>'''
     home = pre if pre else './'
     ueber = '#ueber-uns' if pre == '' else home + '#ueber-uns'
     kontakt = '#kontakt' if pre == '' else home + '#kontakt'
@@ -56,27 +78,33 @@ def nav_items(pre):
       <li><a href="{kontakt}"{spy("kontakt")}>Kontakt</a></li>'''
 
 
-def header(pre, strip=True):
-    home = pre if pre else './'
-    return f'''<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+def header(pre, strip=True, lang='de', alt=None):
+    """alt = relativer Link auf dieselbe Seite in der anderen Sprache. Ohne alt kein Sprachwechsel."""
+    t = TEXTE[lang]
+    home = pre + 'en/' if lang == 'en' else (pre if pre else './')
+    andere = 'de' if lang == 'en' else 'en'
+    wechsel = (f'  <a class="lang-switch" href="{alt}" lang="{andere}" hreflang="{andere}">{andere.upper()}</a>\n'
+               if alt else '')
+    return f'''<a class="skip" href="#inhalt">{t["skip"]}</a>
 <div class="page">
 {leiste(pre) if strip else ''}
 <header class="site-head">
   <a class="wordmark" href="{home}">VUCA Blaster</a>
-  <nav class="site-nav" aria-label="Hauptnavigation">
+  <nav class="site-nav" aria-label="{t["nav"]}">
     <ul>
-{nav_items(pre)}
+{nav_items(pre, lang)}
     </ul>
   </nav>
-</header>
+{wechsel}</header>
 '''
 
 
-def footer(pre):
+def footer(pre, lang='de'):
+    # Impressum und Datenschutz bleiben deutsch (Rechtstexte werden nicht übersetzt) und liegen unter der Wurzel.
     return f'''<footer class="site-foot">
   <div class="foot-top">
     <p class="foot-mark">VUCA Blaster</p>
-    <p class="foot-claim">Die Welt ist komplex. Wir sehen darin Gestaltungsraum.</p>
+    <p class="foot-claim">{TEXTE[lang]["claim"]}</p>
     <ul class="foot-links">
       <li><a href="{SPOTIFY}">Spotify</a></li>
       <li><a href="{APPLE}">Apple Podcasts</a></li>
@@ -92,13 +120,19 @@ def footer(pre):
 '''
 
 
-def head(title, pre, canonical='', extra=''):
+def head(title, pre, canonical='', extra='', lang='de', alternates=None):
+    """alternates = (URL der deutschen Fassung, URL der englischen Fassung) für hreflang; None = keine Sprachversion."""
     if canonical.startswith('<'):
         can = canonical if canonical.endswith('\n') else canonical + '\n'
     else:
         can = f'<link rel="canonical" href="{canonical}">\n' if canonical else ''
+    if alternates:
+        de_url, en_url = alternates
+        can += (f'<link rel="alternate" hreflang="de" href="{de_url}">\n'
+                f'<link rel="alternate" hreflang="en" href="{en_url}">\n'
+                f'<link rel="alternate" hreflang="x-default" href="{de_url}">\n')
     return f'''<!doctype html>
-<html lang="de">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -115,9 +149,9 @@ def head(title, pre, canonical='', extra=''):
 '''
 
 
-def page(title, canonical, pre, h1, body, extra_head='', strip=True):
+def page(title, canonical, pre, h1, body, extra_head='', strip=True, lang='de', alt=None, alternates=None):
     """Unterseite mit kleinem Board als Kopf. body = (Inhalt im Board, Inhalt danach)."""
-    return (head(title, pre, canonical, extra_head) + header(pre, strip) +
+    return (head(title, pre, canonical, extra_head, lang, alternates) + header(pre, strip, lang, alt) +
             f'''
 <main id="inhalt">
 <div class="board-sm">
@@ -126,4 +160,4 @@ def page(title, canonical, pre, h1, body, extra_head='', strip=True):
 {body[1]}
 </main>
 
-''' + footer(pre) + '</body>\n</html>\n')
+''' + footer(pre, lang) + '</body>\n</html>\n')

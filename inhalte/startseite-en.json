@@ -1,0 +1,70 @@
+{
+  "_hinweis": "Entwurf, Team-Freigabe ausstehend. Englische Texte der Startseite und der aktuellen Folge. Bei jeder neuen Folge pflegen, bis die englischen Folgendaten (Teil 2c) existieren.",
+  "aktuelle_folge": {
+    "nr": 72,
+    "datum": "2026-12-14",
+    "datum_anzeige": "December 14, 2026",
+    "slug": "72-christine-thuermer-ich-will-wissen-ob-ich-das-kann",
+    "titel": "Christine Thürmer: I want to find out whether I can do it",
+    "gast": "Christine Thürmer",
+    "wert": "courageous · core value",
+    "learnings": [
+      "Set goals as questions to gather experience.",
+      "Recognise the difference between type 1 and type 2 fun.",
+      "Learn from failure and use it as an opportunity."
+    ],
+    "mp3": "https://evjjod.podcaster.de/vucablaster/media/VUCA_Blaster_Christine_Thuermer_FINAL2.mp3",
+    "plattformen": [
+      ["Spotify", "https://open.spotify.com/show/3OQW0akZgxBxK4AWFQSKtf"],
+      ["Apple Podcasts", "https://podcasts.apple.com/de/podcast/christine-th%C3%BCrmer-ich-will-wissen-ob-ich-das-kann/id1541461336"],
+      ["Deezer", "https://www.deezer.com/episode/978239072"],
+      ["Amazon Music", "https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/vuca-blaster"]
+    ]
+  },
+  "texte": {
+    "tagline": "The world is complex. We see room to shape it.",
+    "aussprache": "Pronunciation: “Wuka Blaster” (German)",
+    "seit": "Since 2020",
+    "hero_folgen": "72 episodes since 2020",
+    "hero_hoeren": "Listen now",
+    "aktuell_kicker": "Current episode",
+    "aktuell_h": "Listen to this episode",
+    "aktuell_hinweis": "Best on Spotify or Apple Podcasts: every subscription and rating helps the podcast.",
+    "aktuell_mp3": "Listen directly (MP3)",
+    "aktuell_folge": "Full episode page (in German)",
+    "learnings_h": "3 key learnings",
+    "impulse_kicker_hinweis": "",
+    "archiv_kicker": "Archive",
+    "archiv_h": "All 72 episodes",
+    "archiv_text": "Since 2020 we have talked with people from science, business, psychology, sport and society. Search by guest, topic or value.",
+    "archiv_btn": "Episode archive (in German)",
+    "ueber_h": "What is a VUCA Blaster?",
+    "ueber_wort": "VUCA Blaster",
+    "ueber_wortart": "Noun",
+    "ueber_def": "A VUCA Blaster meets a confusing world with curiosity, courage, optimism and authenticity. Surfs on the chaos instead of drowning in it. Shapes change actively and brings people together through connecting communication.",
+    "ueber_text": "The world is getting faster, more complex and often quite confusing. Since 2020, VUCA BLASTER has talked with people from science, business, psychology, sport and society about how we can deal with change and uncertainty. It is about courage, self-efficacy, leadership, collaboration and optimism. We look for stories and concrete impulses that help at work and beyond.",
+    "vuca_h": "What does VUCA mean?",
+    "vuca_text": "**VUCA describes the world we work in:** Volatility (rapid change), Uncertainty, Complexity, Ambiguity. A lot of it can hardly be planned.",
+    "umdeutung_h": "The reframing shows what follows",
+    "umdeutung_text": "Arndt Pechstein reads the letters as an answer. If you see VUCA only as a threat, you stay stuck in the problem. The new terms show what matters.",
+    "umdeutung_quelle": "Reframing after Arndt Pechstein, episode #15 (in German)",
+    "aus_problem": "From problem to answer: Vision, Upskilling, Collaboration, Agility.",
+    "buchstaben": [
+      ["V", "Vision instead of volatility: a fixed point when everything changes."],
+      ["U", "Upskilling instead of uncertainty: unlock potential."],
+      ["C", "Collaboration instead of complexity: think together."],
+      ["A", "Agility instead of ambiguity: stay adaptable."]
+    ],
+    "motiv_alt": "Illustration of a VUCA Blaster with headphones and a microphone, next to the words courage, curiosity and confidence",
+    "hosts_h": "Who is speaking?",
+    "hosts": [
+      {"name": "Manuel Wyszynski", "bild": "manuel-wyszynski.jpg", "rolle": "Host · Change manager and coach", "text": "Manuel Wyszynski works as a change manager and coach. He looks at how people shape change and find fulfilment in their work. At VUCA BLASTER he asks curious questions and connects people and ideas.", "link": "https://www.linkedin.com/in/manuel-wyszynski-2817bb109/", "link_text": "Manuel on LinkedIn"},
+      {"name": "Sebastian Oremek", "bild": "sebastian-oremek.jpg", "rolle": "Co-host · Innovation manager", "text": "Sebastian Oremek works on digital innovation for the energy transition. As co-host of VUCA BLASTER he is interested in how new ideas emerge and how people shape change.", "link": "https://de.linkedin.com/in/sebastian-oremek", "link_text": "Sebastian on LinkedIn"}
+    ],
+    "kontakt_h": "Want to talk?",
+    "kontakt_text": "For guest requests and ideas for new episodes, reach us by email.",
+    "kontakt_btn": "Write to us",
+    "kontakt_betreff": "Guest request VUCA Blaster",
+    "linkedin": "VUCA Blaster on LinkedIn"
+  }
+}
