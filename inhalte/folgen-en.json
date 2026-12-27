@@ -1,7 +1,637 @@
 {
-  "_hinweis": "Entwurf, Team-Freigabe ausstehend. Englische Titel, Kurzbeschreibungen und Lernpunkte je Folge. Nur übersetzte Folgen erscheinen auf Englisch. Teil 2c ergänzt die übrigen 71 Folgen.",
+  "_hinweis": "Entwurf, Team-Freigabe ausstehend. Englische Titel, Kurzbeschreibungen und Lernpunkte für alle 72 Folgen, übersetzt aus den deutschen Folgen-Infos. Nur übersetzte Folgen erscheinen auf Englisch. Offen: Folgen 022, 047, 054 (Namens- oder Titelabweichungen laut deutscher Pflegedatei), 063-072 (automatische Entwürfe aus Transkript, Lernpunkte noch ungeprüft) sowie 068 und 070 (Wiederveröffentlichungen).",
+  "1": {
+    "titel": "Intro & Working Out Loud",
+    "teaser": "Our first episode: what the podcast is about, what VUCA means – and the Working Out Loud method.",
+    "learnings": [
+      "Working Out Loud means making your own work visible so that others can build on it.",
+      "A WOL circle: five to six people, twelve weeks, one hour a week, each with a personal goal.",
+      "Weak ties in your network are more valuable than strong ones; brokers bridge the gaps."
+    ]
+  },
+  "2": {
+    "titel": "Liberating Structures with Kathrin Mussmann",
+    "teaser": "Liberating Structures: a toolbox that lets workshops draw on the creativity of everyone involved.",
+    "learnings": [
+      "Liberating Structures are 33 microstructures that use the knowledge and creativity of all participants.",
+      "Five design elements: invitation, group, steps and timing, participation, space.",
+      "In 1-2-4-All, quiet voices and dominant voices get equal airtime."
+    ]
+  },
+  "3": {
+    "titel": "What Is VUCA for You?",
+    "teaser": "A conversation café with Liberating Structures: What is VUCA for you?",
+    "learnings": [
+      "VUCA remains; we can only change ourselves.",
+      "Reflection belongs in the process: observe first, then react.",
+      "People are like apple seeds: the potential is there, the environment lets it grow."
+    ]
+  },
+  "4": {
+    "titel": "Leadership in a VUCA World with Matthias Fuchs",
+    "teaser": "Leadership in the VUCA world: clear positioning and a conscious decision about your own role.",
+    "learnings": [
+      "Hierarchy remains necessary, but it must allow people to think along and help shape things.",
+      "Good leadership mixes joy-based and pain-based motivation, depending on the situation and the person.",
+      "Companies must say clearly what they stand for in order to attract the right people."
+    ]
+  },
+  "5": {
+    "titel": "Error Culture with Robert Radloff",
+    "teaser": "How hard it is to establish an error culture – and how to simply get started.",
+    "learnings": [
+      "An error culture needs psychological safety: admitting mistakes without negative consequences.",
+      "Leaders must go first and openly share their own mistakes.",
+      "Get started with a ten-minute mistake round in existing meetings or retros."
+    ]
+  },
+  "6": {
+    "titel": "The Verwaltungsrebellen: An Interview",
+    "teaser": "The Verwaltungsrebellen show that public administration can be different from dull, slow and bureaucratic.",
+    "learnings": [
+      "Public administration and companies face the same issues: home office, silos, shortage of skilled workers.",
+      "Courage is a social phenomenon: create an environment in which people encourage each other.",
+      "Start small, find allies and, if necessary, apologise afterwards."
+    ]
+  },
+  "7": {
+    "titel": "Agile Coaching with Empathy and Enthusiasm: From I to We",
+    "teaser": "How an agile coach can foster self-organisation, team development and a sense of we.",
+    "learnings": [
+      "Empathy is the key for agile coaches, not the standard method.",
+      "Self-organised communities need a clear purpose and ground rules, otherwise they fall apart.",
+      "Focus your energy on the willing; their momentum pulls others along."
+    ]
+  },
+  "8": {
+    "titel": "New Work and Education: What Kind of Education Does the New World of Work Need? with Rona van der Zander",
+    "teaser": "What kind of education the new world of work needs.",
+    "learnings": [
+      "Teachers become coaches who support learners through projects.",
+      "Schools and universities tend to train soft skills out of people rather than foster them.",
+      "Adaptability and self-knowledge will count for more in the future than certificates."
+    ]
+  },
+  "9": {
+    "titel": "Theory U at the Conversation Café",
+    "teaser": "A conversation café on Theory U: what is important, useful or challenging about it?",
+    "learnings": [
+      "Theory U leads through observing, letting go and prototyping to the next concrete step.",
+      "Three openings: open mind, open heart, open will.",
+      "Bring all relevant stakeholders to the table and include body and images."
+    ]
+  },
+  "10": {
+    "titel": "Mindful Innovation with Heart and Mind, with Dr. Martina Weifenbach",
+    "teaser": "Why innovation happens when people contribute mindfully, with heart and mind.",
+    "learnings": [
+      "Without enthusiasm there is no innovation; processes alone are not enough.",
+      "Flow needs time and calm; multitasking and full calendars reduce performance.",
+      "Your sense of purpose may change; pressure around purpose blocks."
+    ]
+  },
+  "11": {
+    "titel": "New Work Also Needs a New Pay Dialogue, with Britta Redmann and Nadine Nobile",
+    "teaser": "New Pay: transparency, fairness and the balancing act between law and agility.",
+    "learnings": [
+      "With New Pay, the path matters: develop the pay system participatively, in a way that fits the organisation.",
+      "Self-organisation does not mean no rules, but rules that support autonomy.",
+      "Pay is more than money: time, freedom and further training count too."
+    ]
+  },
+  "12": {
+    "titel": "VUCA Blaster Meets the f:empowher Podcast: An Exchange on the VUCA World",
+    "teaser": "A podcast exchange on what really helps in the VUCA world and gives orientation.",
+    "learnings": [
+      "The Cynefin model shows: in complex situations, experimenting in a diverse team helps.",
+      "Diverse teams are a must in the VUCA world, not a nice-to-have.",
+      "Courage grows through confidence and an appreciative environment."
+    ]
+  },
+  "13": {
+    "titel": "New Leadership in a Double Act: What Makes Good Leadership? with Hans Piechatzek and Ralf Stehmann",
+    "teaser": "What makes good, contemporary leadership – told honestly from more than 50 years of leadership experience.",
+    "learnings": [
+      "Good leadership responds to the situation and creates a framework in which potential can grow.",
+      "Vision and values need role models: leaders must live what they demand.",
+      "More autonomy increases psychological pressure; leadership must absorb it."
+    ]
+  },
+  "14": {
+    "titel": "New Work at the Federal Foreign Office and in the Federal Government, with Karlfried Bergner",
+    "teaser": "New Work at the Federal Foreign Office: new forms of collaboration in the federal administration.",
+    "learnings": [
+      "Agile work is iterative: deliver something visible early and correct quickly instead of aiming for perfection.",
+      "Convincing people works through experiencing low-threshold methods, not through orders from above.",
+      "Methods are tools; context and values decide, and not every method fits."
+    ]
+  },
+  "15": {
+    "titel": "Reframing VUCA Positively: Which Strategies Can Help You? with Arndt Pechstein",
+    "teaser": "Reframing VUCA positively – with practical strategies for companies and for you personally.",
+    "learnings": [
+      "VUCA can be reframed positively: Vision, Upskilling, Collaboration, Agility.",
+      "Workshops alone are not enough; routines and support anchor change.",
+      "Stable systems are fragile; disruption brings learning."
+    ]
+  },
+  "16": {
+    "titel": "Learning Culture and Grassroots Initiatives, with Sebastian Geppert and Shakil Awan",
+    "teaser": "Grassroots initiatives for informal learning – and how to establish them in a company.",
+    "learnings": [
+      "Open, voluntary learning offers among colleagues strengthen the learning culture.",
+      "Start small, involve the works council early, try things out and learn from them.",
+      "Sharing knowledge gives something back to the person sharing and to the company."
+    ]
+  },
+  "17": {
+    "titel": "How Can We Orient Ourselves in the VUCA World? A Roadmap Through the VUCA World, with Dennis Willkomm",
+    "teaser": "A roadmap through the VUCA world: how we actively shape change and the future.",
+    "learnings": [
+      "Change begins with your own open and confident attitude."
+    ]
+  },
+  "18": {
+    "titel": "The Next Big Thing: The Metaverse. What Is It, and What Potential Does It Hold for the Future? with Gerhard Schröder",
+    "teaser": "What the metaverse is and what opportunities and risks it holds – plus Web3, blockchain and NFTs.",
+    "learnings": [
+      "The metaverse is an interface system for identity and payment across platforms.",
+      "The metaverse is not the same as Meta; several platforms compete, and market power decides.",
+      "Companies should build platform-neutral 3D content now."
+    ]
+  },
+  "19": {
+    "titel": "Modern Project Management, with Chris Schiebel",
+    "teaser": "A plea for agile, hybrid project management with people at the centre.",
+    "learnings": [
+      "Good projects rest on good relationships; humanity comes before pure efficiency.",
+      "Lifecycle thinking: understand value creation from end to end, not just your own slice.",
+      "Pragmatism over dogma: most projects are already hybrid."
+    ]
+  },
+  "20": {
+    "titel": "Positive Leadership, with Christian Thiele",
+    "teaser": "Positive psychology in leadership – with practical tips and the PERMA model.",
+    "learnings": [
+      "PERMA describes well-being: Positivity, Engagement, Relationships, Meaning, Accomplishment.",
+      "The brain prefers negatives; as a rule of thumb, four to five acknowledgements for every criticism.",
+      "Knowing and using your strengths promotes flow."
+    ]
+  },
+  "21": {
+    "titel": "New Work, with Gabriel Rath",
+    "teaser": "What a podcaster learned about New Work in 100 episodes.",
+    "learnings": [
+      "New Work means working in a self-determined way: experiment, share knowledge, network.",
+      "Pay attention to your personal energy budget: choose tasks that give you energy.",
+      "Freedom comes with responsibility; if you are dissatisfied, change something or leave."
+    ]
+  },
+  "22": {
+    "titel": "Spiral Dynamics with Patric Hohl",
+    "teaser": "The Spiral Dynamics model and how you can apply it in practice.",
+    "learnings": [
+      "Spiral Dynamics describes value systems as a question of fit, not of better or worse.",
+      "Teams need shared values; diversity belongs in experience and skills.",
+      "Development comes through experience, not through lecturing."
+    ]
+  },
+  "23": {
+    "titel": "Personal Transformation, with Tamara Wyszynski",
+    "teaser": "A personal transformation journey from corporate life to self-employment.",
+    "learnings": [
+      "Personal change begins with listening to your own body and inner voice.",
+      "A sabbatical first clarifies how you want to live, and only then how you want to work.",
+      "Nature and physical work foster creativity; coaching and workshops can move outdoors."
+    ]
+  },
+  "24": {
+    "titel": "Communication – The Most Powerful Weapon, with Jannis Johannmeier",
+    "teaser": "What matters in modern corporate communication: being authentic and unique.",
+    "learnings": [
+      "We all carry good communication within us.",
+      "Be authentic and as unique as you or your company are."
+    ]
+  },
+  "25": {
+    "titel": "Scaling Agile, with Jurgen Appelo",
+    "teaser": "Our first English episode: scaling agile working with the unFIX model.",
+    "learnings": [
+      "Agile needs answers for large organisations: how do 500 teams work together?",
+      "unFIX is a pattern library, like Lego, not a framework: everything is optional.",
+      "Start organisational change with small experiments, such as a guild or a forum."
+    ]
+  },
+  "26": {
+    "titel": "Agile, with Patrick Lehmhecker",
+    "teaser": "What lies behind 'agile', what is often misunderstood, and what value it brings.",
+    "learnings": [
+      "Agile means that the people doing the work organise themselves.",
+      "Agile does not mean without a plan: have a plan and respond to change.",
+      "The retrospective is the most effective agile tool and fits almost anywhere."
+    ]
+  },
+  "27": {
+    "titel": "Curiosity in Companies, with Carl Naughton",
+    "teaser": "How we can foster curiosity in companies and which dimensions it has.",
+    "learnings": [
+      "Professional curiosity has four dimensions: joy of discovery, drive from knowledge gaps, openness to other ideas, tolerance for tension.",
+      "Those who collect questions rather than answers stay curious, for example with the Question Formulation Technique.",
+      "A new technique changes how we think; mindset follows practice."
+    ]
+  },
+  "28": {
+    "titel": "Change Starts With You, with Arndt Brandenberg",
+    "teaser": "Experience from many change initiatives, including in DAX companies – and how change succeeds.",
+    "learnings": [
+      "Change succeeds with four elements: leadership, a systemic approach, resources and measuring impact.",
+      "Companies are systems, not machines: first understand the underlying mental patterns.",
+      "Change begins with yourself: measure in small steps, learn, improve."
+    ]
+  },
+  "29": {
+    "titel": "Courage in Companies, with Patrick Herrmann",
+    "teaser": "What courage is, why it matters so much in companies and how it can be trained.",
+    "learnings": [
+      "Courage matters in companies – and it can be trained."
+    ]
+  },
+  "30": {
+    "titel": "Self-Organisation, with Lennart Keil",
+    "teaser": "Self-organisation in companies: is it anarchy, does it need leadership, and how do you start?",
+    "learnings": [
+      "First check whether self-organisation makes sense for you at all.",
+      "Create a shared understanding of what self-organisation means."
+    ]
+  },
+  "31": {
+    "titel": "Loop Approach, with Christin Matern",
+    "teaser": "The Loop Approach: a framework that helps teams work more self-organised and effectively.",
+    "learnings": [
+      "The Loop Approach guides teams through three modules: clarity about roles, effectiveness, evolution through feedback.",
+      "Four spaces separate the topics: relationships, operational, strategic and individual.",
+      "Roles rather than positions distribute responsibility; leadership creates space and frame."
+    ]
+  },
+  "32": {
+    "titel": "Innovation Management, with Simon Hensellek",
+    "teaser": "Innovation mindset, company culture and idea management – with effectuation, bricolage and a touch of MacGyver.",
+    "learnings": [
+      "Bricolage, improvising with what is at hand, makes founders more satisfied and more resilient.",
+      "Effectuation helps under uncertainty: start with the means you have and risk only losses you can bear.",
+      "Teams become entrepreneurial through trust, shared learning and strong team identification."
+    ]
+  },
+  "33": {
+    "titel": "Customer Centricity, with Pilar Paes",
+    "teaser": "Customer centricity: what it is, how to apply it and why it matters more and more.",
+    "learnings": [
+      "Customer centricity needs a vision, ongoing customer feedback and suitable ways of working.",
+      "Personas and journey mapping make the customer experience concrete.",
+      "Customer expectations rise quickly; design thinking builds empathy."
+    ]
+  },
+  "34": {
+    "titel": "Tension-Based Working, with Friederike Braun-Lüdicke and Maik Puk",
+    "teaser": "Tension-based working: what a tension is, what the four spaces are and how you work with them in a company.",
+    "learnings": [
+      "Tension-based working uses every gap between the actual and the desired as a trigger for small changes.",
+      "Whoever brings in a tension also brings a proposed solution and takes responsibility.",
+      "Tensions belong in the right space: operational, governance, relationships or individual."
+    ]
+  },
+  "35": {
+    "titel": "Holacracy, with Susanne E. Kopp",
+    "teaser": "Holacracy: decentralised decisions and self-organisation with roles and circles instead of hierarchies.",
+    "learnings": [
+      "Holacracy organises work into roles and circles, aligned with purpose rather than with people.",
+      "It demands entrepreneurial thinking; nobody does the organisational work in the governance meeting for you.",
+      "Growing into it takes more than a year: first follow the rules, then adapt; leadership shields the team."
+    ]
+  },
+  "36": {
+    "titel": "The Integral Model, with Sabine Klosik",
+    "teaser": "The integral model for change processes – and why individual experience must not be forgotten.",
+    "learnings": [
+      "The integral model looks at four perspectives: inside and outside, individual and collective.",
+      "Mindset change needs experience and support over time, not only structures and methods.",
+      "There is no right or wrong; what fits is what suits the team and the situation."
+    ]
+  },
+  "37": {
+    "titel": "Learning, with Benjamin Jaksch",
+    "teaser": "Learning in companies: theories, models and the question of what should actually be different after a learning offer.",
+    "learnings": [
+      "Learning means observable change in behaviour, not consuming information.",
+      "There is no evidence for visual or auditory learning styles; engaging several senses helps.",
+      "Learning happens in relationships; visible development of colleagues inspires."
+    ]
+  },
+  "38": {
+    "titel": "Set Up 4 Change, with Daniel Ullrich and Sven Echzeller",
+    "teaser": "Why 'sense and respond' matters more than introducing frameworks without reflection.",
+    "learnings": [
+      "'Sense and respond' beats introducing frameworks blindly.",
+      "Dedicated time is a key tool for shaping culture."
+    ]
+  },
+  "39": {
+    "titel": "Heike Bruch: Why Teams Fail on Energy, Not on Ability",
+    "teaser": "Why New Work without a new culture can turn into an acceleration trap.",
+    "learnings": [
+      "Without a new culture, New Work can lead to exhaustion.",
+      "Companies can deliberately prevent themselves from slipping into negative energy."
+    ]
+  },
+  "40": {
+    "titel": "Culture Value Stream, with Daniel Ullrich and Sven Echzeller",
+    "teaser": "The culture value stream: how to make culture transparent and therefore open to discussion.",
+    "learnings": [
+      "Culture must be lived every day, not only in workshops.",
+      "Pause again and again and ask yourself: 'What are we doing right now?'"
+    ]
+  },
+  "41": {
+    "titel": "Value-Based Leadership, with Mira Koglin",
+    "teaser": "How leaders deal with inner blocks and can lead authentically and based on values.",
+    "learnings": [
+      "Leaders become stronger when they recognise their inner blocks and drivers.",
+      "Leading authentically means acting without inner blocks, not acting out every mood.",
+      "Do not dismiss ideas; seminars need concrete next steps."
+    ]
+  },
+  "42": {
+    "titel": "Team Topologies, with Felix Stein",
+    "teaser": "Team Topologies: different team and collaboration types, their value and how best to begin.",
+    "learnings": [
+      "Team Topologies distinguishes four team types: stream-aligned, complicated-subsystem, platform and enabling.",
+      "These come with three collaboration modes: collaboration, X-as-a-Service and facilitation.",
+      "The benefit lies in a shared vocabulary; enabling teams should aim to make themselves unnecessary."
+    ]
+  },
+  "43": {
+    "titel": "Future-Ready Mindset, with Frederik G. Pferdt",
+    "teaser": "The future-ready mindset: from the helplessness of crises to practically shaping your own future.",
+    "learnings": [
+      "Shape the future instead of leaving the responsibility for it to others.",
+      "Mindstates such as openness, curiosity and optimism can be practised: yes-and, may instead of must, gratitude.",
+      "An experimentation culture rewards the courage to try, not the loudest sceptic."
+    ]
+  },
+  "44": {
+    "titel": "Innovation Flywheel, with Dennis Niederhagen",
+    "teaser": "Innovation in Germany, the platform DigitalValley and the innovation flywheel.",
+    "learnings": [
+      "Innovation happens in product, process and business model; Germany is strong on product.",
+      "The innovator's dilemma: successful companies are reluctant to cannibalise their core business, as Nokia and Kodak show.",
+      "A flywheel makes a business model self-reinforcing; openness and broken-up silos are part of it."
+    ]
+  },
+  "45": {
+    "titel": "Vision of the Future, with Carsten Fuchs",
+    "teaser": "How a future picture emerges that moves employees emotionally and motivates them.",
+    "learnings": [
+      "A future picture is a multi-page, emotional story, not a snappy vision statement.",
+      "In a workshop: do not discuss, and do not think about the path.",
+      "Anchor it in everyday work, for example ten minutes of future picture at the start of the weekly meeting."
+    ]
+  },
+  "46": {
+    "titel": "Looking at Mistakes Systemically, with Ilka Heinze",
+    "teaser": "Why error culture is often promoted one-sidedly, and which types of mistakes exist.",
+    "learnings": [
+      "Fuckup Nights do not reach all employees.",
+      "There are different types of mistakes, and they should be handled differently."
+    ]
+  },
+  "47": {
+    "titel": "Conflict Culture, with Hendric Mostert",
+    "teaser": "What makes a good conflict and error culture in companies – with ideas you can try out directly.",
+    "learnings": [
+      "Clarify conflicts early, before they escalate; between retro and mediation there is often a missing format.",
+      "Understand before you solve: understanding comes first, for example with restorative circles.",
+      "Conflicts often arise from different strategies for the same need."
+    ]
+  },
+  "48": {
+    "titel": "Change Begins in Conversation, with Marie-Theres Braun",
+    "teaser": "How communication succeeds in change processes – and how you turn others into allies.",
+    "learnings": [
+      "Communication often decides whether a change project succeeds or fails.",
+      "With the right inner attitude, you really reach people.",
+      "Simple techniques help you bring others along straight away."
+    ]
+  },
+  "49": {
+    "titel": "Nico Rose: Managing Emotions at Work Instead of Suppressing Them",
+    "teaser": "How feelings, energy and personal strengths shape how we work together.",
+    "learnings": [
+      "Emotions often pass unconsciously onto entire teams.",
+      "Emotional self-regulation is important and can be learned.",
+      "Those who use their strengths deliberately experience more flow and meaning."
+    ]
+  },
+  "50": {
+    "titel": "Anniversary Episode, with Sebastian & Manuel",
+    "teaser": "Manuel and Sebastian look back on 50 episodes: what they learned, what moves them and which topics might still come.",
+    "learnings": [
+      "Optimism is the confidence that something can be improved; it is not the same as good mood.",
+      "Courage shows in everyday life: trying out new things and reaching out to people.",
+      "Tension-based working fills retros with topics and asks what is needed to resolve a tension."
+    ]
+  },
+  "51": {
+    "titel": "Diversity Management, with Petra Köppel",
+    "teaser": "How companies not only bring diversity in, but also help it flourish.",
+    "learnings": [
+      "Appreciation in everyday life is decisive.",
+      "Leaders play a central role in inclusion.",
+      "Small gestures sometimes move more than large programmes."
+    ]
+  },
+  "52": {
+    "titel": "Effective Leadership, with Paula Brandt",
+    "teaser": "How companies stay stable in uncertainty and can even grow from it.",
+    "learnings": [
+      "Calm is not withdrawal; it is a sign of leadership strength.",
+      "Attitude creates trust, even without hierarchies.",
+      "Impact counts for more today than performance alone."
+    ]
+  },
+  "53": {
+    "titel": "AI Meets Work Culture, with Chris Schulz",
+    "teaser": "How AI changes our work culture – and how people and organisations deal with this change.",
+    "learnings": [
+      "Introducing AI is always also a culture and change topic.",
+      "Leaders can give orientation.",
+      "'The AI train has left' is a myth."
+    ]
+  },
+  "54": {
+    "titel": "Resilience Through Agile and Lean, with Kristian Schweitzer",
+    "teaser": "How lean and agile approaches can make teams more resilient instead of overloading them further.",
+    "learnings": [
+      "Clear prioritisation, focus and structure create psychological safety.",
+      "Retrospectives and reflection are real resilience factors.",
+      "Pragmatic lean principles help in dealing with change."
+    ]
+  },
+  "55": {
+    "titel": "Why Resolutions Fail: The Psychology of Effective Change, with Prof. Axel Koch",
+    "teaser": "The biggest misconceptions about habits, motivation and change – and why resolutions so often fail.",
+    "learnings": [
+      "Willpower is overrated.",
+      "Relapses are not failure; they are part of the process.",
+      "Relapse management is an effective technique for lasting change."
+    ]
+  },
+  "56": {
+    "titel": "Unconditional Optimism: Jonas Deichmann on Courage, Habits and the Right Environment",
+    "teaser": "Why optimism has nothing to do with naivety, but with mental strength and a focus on what you can influence.",
+    "learnings": [
+      "Optimism is mental strength, not naivety.",
+      "Consistency beats talent.",
+      "Break big goals down into small stages."
+    ]
+  },
+  "57": {
+    "titel": "Optimism and Why Knowledge Is Overrated, with Thomas de Nocker",
+    "teaser": "Why we wait too long for perfect plans – and what really counts instead.",
+    "learnings": [
+      "Knowledge is often overrated.",
+      "'80 is the new 100': move on from perfectionism.",
+      "Effectuation: acting with what you have."
+    ]
+  },
+  "58": {
+    "titel": "Courage and Entrepreneurship, with Thomas Hoppe",
+    "teaser": "Optimism, courage and entrepreneurship in Germany – with personal setbacks and the opportunities AI brings.",
+    "learnings": [
+      "Founding needs a clear goal, perseverance and a strong network.",
+      "Setbacks are part of it; a better error culture helps.",
+      "AI and digitalisation open up new opportunities for founders."
+    ]
+  },
+  "59": {
+    "titel": "Why Courage Begins with Small Steps, with Jennifer Wendland",
+    "teaser": "Why preparation, small steps and mental strength matter more than courage in the decisive moment.",
+    "learnings": [
+      "With good preparation, hardly any courage is needed in the decisive moment.",
+      "The comfort zone can be shifted in small steps.",
+      "Companies can learn a lot about psychological safety from freediving."
+    ]
+  },
+  "60": {
+    "titel": "Courageous or Just Comfortable? What We Get Wrong About Generations, with Rüdiger Maas",
+    "teaser": "Courage, Gen Z and the many misunderstandings between generations in our working world.",
+    "learnings": [
+      "Demands are not automatically courageous.",
+      "Younger people partly view work differently; that is not the same as being lazy.",
+      "Companies should take young employees seriously without trying to please them in everything."
+    ]
+  },
+  "61": {
+    "titel": "Courage Without Overcoming Fear, with Dr. Maja Storch",
+    "teaser": "What really keeps us from acting courageously – with a short live coaching session on affect balance, somatic markers and 'external brains'.",
+    "learnings": [
+      "Courage does not mean fighting down your fear.",
+      "The unconscious shapes our decisions more than we think.",
+      "Good ideas do not always come from long deliberation."
+    ]
+  },
+  "62": {
+    "titel": "Why Real Courage Begins with Congruence, with Claudia Jahn",
+    "teaser": "We talk about courage, authenticity and real presence – and why truly courageous people often do not feel courageous at all.",
+    "learnings": [
+      "Truly courageous people often do not feel courageous at all.",
+      "'How do I come across?' may be the wrong question.",
+      "Courage begins with congruence, not with overcoming yourself."
+    ]
+  },
+  "63": {
+    "titel": "Anne Kühl: Silence in Meetings – What Lies Behind It",
+    "teaser": "Why do we sometimes say nothing in meetings, although we could contribute? In this episode, Anne Kühl makes a key point: silence is not automatically a lack of courage.",
+    "learnings": [
+      "Psychological safety in the team decides whether people raise their voice.",
+      "Breathe out through the nose before speaking: with half-filled lungs, the voice carries.",
+      "Practise at half volume and film yourself; this works better than polishing the slides further."
+    ]
+  },
+  "64": {
+    "titel": "Courage for the Future – When Intelligence Is No Longer a Scarce Resource, with Jürn Schmelzer",
+    "teaser": "AI changes not only individual tools or processes. It fundamentally questions how we work, lead and make decisions.",
+    "learnings": [
+      "External events have greatly increased the speed at which companies adapt.",
+      "Courage means breaking prevailing norms in a healthy way.",
+      "AI agents raise new questions about the role of leaders."
+    ]
+  },
+  "65": {
+    "titel": "The Courage to Decide, with Gerd Gigerenzer",
+    "teaser": "How do we make good decisions when we cannot know what tomorrow brings? We talk about exactly that with Prof. Gigerenzer.",
+    "learnings": [
+      "Intuitive decisions are acceptable; mistakes are human.",
+      "Family businesses decide quickly because of personal commitment.",
+      "Simple rules in decision processes often lead to better results."
+    ]
+  },
+  "66": {
+    "titel": "Courage Begins When Certainty Ends, with Gunther Schmidt",
+    "teaser": "What if one part of us wants to move forward bravely – and another part hits the brakes at the same time? With Gunther Schmidt we discuss why this inner contradiction does not have to be a problem.",
+    "learnings": [
+      "In my view, courage without fear is hardly possible at all.",
+      "Fear is a valuable source of information about our needs.",
+      "Those who want to stay more or less the same must keep changing."
+    ]
+  },
+  "67": {
+    "titel": "Humour at Work: Competence First, Then Comedy, with Knacki Deuser",
+    "teaser": "How does a message from a talk stay in your mind? This episode is about humour intelligence – and how humour at work opens up perspectives, sparks creativity and makes communication clearer.",
+    "learnings": [
+      "Humour supports stress resilience, creativity and communication.",
+      "Humour is an exclamation mark against fear.",
+      "Courage and a certain naivety are often needed for new ideas."
+    ]
+  },
+  "68": {
+    "titel": "Learning Agile Coaching: Into the Thick of It, with Stefanie Klicks (Re-upload)",
+    "teaser": "How do you support self-organisation without organising it from above again?",
+    "learnings": [
+      "Initiatives for self-organisation drive cultural change through marketplace formats.",
+      "Empathy is decisive for successful change, not only titles or training.",
+      "Cross-generational collaboration fosters innovation, because children bring fresh approaches."
+    ]
+  },
+  "69": {
+    "titel": "Big Goals, Small Steps: Courage on the Highline, with Lukas Irmler and Antonia Rüede-Passul",
+    "teaser": "What do you do when the goal is huge, the path unclear and the fear is still there?",
+    "learnings": [
+      "Courage means often putting yourself into uncomfortable situations.",
+      "Accept fear and master it rather than trying to overcome it.",
+      "Small steps are decisive for reaching big goals."
+    ]
+  },
+  "70": {
+    "titel": "Why Change Does Not Fail Because of People, with Arndt Brandenberg (Re-upload)",
+    "teaser": "Why do change programmes fizzle out despite good intentions and great effort?",
+    "learnings": [
+      "Change requires a systemic approach, not just individual measures.",
+      "Leadership must be active to support change.",
+      "Changes must be measured and continuously improved."
+    ]
+  },
+  "71": {
+    "titel": "Courage with Lightness, with Alpay Efe",
+    "teaser": "What if we do not always need more courage, but sometimes simply less fear that something could go wrong?",
+    "learnings": [
+      "Creativity arises from limited freedom, not from absolute freedom.",
+      "Optimism helps artists take the first steps.",
+      "Success is subjective and based on personal satisfaction."
+    ]
+  },
   "72": {
     "titel": "Christine Thürmer: I want to find out whether I can do it",
+    "teaser": "Over 70,000 kilometres on foot – more than any other woman in the world.",
     "learnings": [
       "Set goals as questions to gather experience.",
       "Recognise the difference between type 1 and type 2 fun.",
