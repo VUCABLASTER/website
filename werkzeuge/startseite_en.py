@@ -27,9 +27,9 @@ def textfeste(d):
     return {
         'Impulse to go': 'Impulses to go',
         'Aussprache: Wuka Blaster': t['aussprache'],
-        '„Die Welt ist komplex. Wir sehen darin': '“' + t['tagline'],
-        'Gestaltungsraum': '',
-        '.“': '',
+        '„Die Welt ist komplex. Wir sehen darin': '“The world is complex. We see ',
+        'Gestaltungsraum': 'room to shape',
+        '.“': ' it.”',
         'hier reinhören!': 'listen here!',
         '72 Folgen seit 2020': t['hero_folgen'],
         'Wer spricht hier?': t['hosts_h'],
