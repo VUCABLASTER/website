@@ -78,13 +78,37 @@ def nav_items(pre, lang='de'):
       <li><a href="{kontakt}"{spy("kontakt")}>Kontakt</a></li>'''
 
 
+FLAGGE_DE = ('<svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">'
+             '<rect width="30" height="6.67" fill="#000000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/>'
+             '<rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg>')
+FLAGGE_GB = ('<svg class="flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false">'
+             '<rect width="60" height="30" fill="#012169"/>'
+             '<path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/>'
+             '<path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>'
+             '<path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"/>'
+             '<path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>')
+
+
+def sprachschalter(pre, lang, alt):
+    """Sprachwahl mit Flagge und Sprachname in der eigenen Sprache (Flaggen allein stehen für Länder, nicht Sprachen).
+    Die aktuelle Sprache ist mit aria-current markiert. alt = relativer Weg zur Startseite der anderen Sprache."""
+    if lang == 'en':
+        de_href, en_href = alt, pre + 'en/'
+    else:
+        de_href, en_href = (pre or './'), alt
+    de_cur = ' aria-current="true"' if lang == 'de' else ''
+    en_cur = ' aria-current="true"' if lang == 'en' else ''
+    return (f'<nav class="lang-switch" aria-label="Sprache wählen">\n'
+            f'  <a href="{de_href}" lang="de" hreflang="de"{de_cur}>{FLAGGE_DE}Deutsch</a>\n'
+            f'  <a href="{en_href}" lang="en" hreflang="en"{en_cur}>{FLAGGE_GB}English</a>\n'
+            f'</nav>\n')
+
+
 def header(pre, strip=True, lang='de', alt=None):
     """alt = relativer Link auf dieselbe Seite in der anderen Sprache. Ohne alt kein Sprachwechsel."""
     t = TEXTE[lang]
     home = pre + 'en/' if lang == 'en' else (pre if pre else './')
-    andere = 'de' if lang == 'en' else 'en'
-    wechsel = (f'  <a class="lang-switch" href="{alt}" lang="{andere}" hreflang="{andere}">{andere.upper()}</a>\n'
-               if alt else '')
+    wechsel = sprachschalter(pre, lang, alt) if alt else ''
     return f'''<a class="skip" href="#inhalt">{t["skip"]}</a>
 <div class="page">
 {leiste(pre) if strip else ''}
