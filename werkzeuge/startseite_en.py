@@ -27,9 +27,9 @@ def textfeste(d):
     return {
         'Impulse to go': 'Impulses to go',
         'Aussprache: Wuka Blaster': t['aussprache'],
-        '„Die Welt ist komplex. Wir sehen darin': '“' + t['tagline'],
-        'Gestaltungsraum': '',
-        '.“': '',
+        '„Die Welt ist komplex. Wir sehen darin': '“The world is complex. We see ',
+        'Gestaltungsraum': 'room to shape',
+        '.“': ' it.”',
         'hier reinhören!': 'listen here!',
         '72 Folgen seit 2020': t['hero_folgen'],
         'Wer spricht hier?': t['hosts_h'],
@@ -95,7 +95,7 @@ def uebersetzen_text(main, d):
     main = main.replace('subject=Gastanfrage%20VUCA%20Blaster', 'subject=Guest%20request%20VUCA%20Blaster')
     main = main.replace('VUCA BLASTER – Die Welt ist komplex. Wir sehen darin Gestaltungsraum.', 'VUCA BLASTER – ' + t['tagline'])
     # Pfade: die Seite liegt unter en/, daher eine Ebene höher für Dateien der Wurzel
-    main = re.sub(r'(src|href)="assets/', r'\1="../assets/', main)
+    main = re.sub(r'(srcset|src|href)="assets/', r'\1="../assets/', main)
     main = re.sub(r'href="(datenschutz|impressum)/"', r'href="../\1/"', main)
     main = main.replace('href="folgen/"', 'href="folgen/"')
     return main
