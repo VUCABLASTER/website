@@ -1,7 +1,8 @@
 """Impulse: kurze Gäste-Botschaften als Post-it-Wand mit Video.
 
 Daten: inhalte/impulse/*.json. Erscheint nur, wenn "freigegeben": true.
-Erzeugt: docs/impulse/ (eine Seite mit allen Impulsen) und den Teaser auf der Startseite.
+Englische Fassung: inhalte/impulse-en.json (Übersetzungen, Entwurf). Impulse ohne Übersetzung erscheinen nicht auf Englisch.
+Erzeugt: docs/impulse/ (Deutsch) und docs/en/impulse/ (Englisch) sowie den Teaser auf der Startseite.
 Der Video-Player lädt erst nach Klick (youtube-nocookie), erst dann fließen Daten an YouTube.
 """
 import json, html, shutil
@@ -9,10 +10,29 @@ from pathlib import Path
 from layout import REPO, BASE_URL, head, header, footer
 
 ORDNER = REPO / 'inhalte' / 'impulse'
+EN_DATEI = REPO / 'inhalte' / 'impulse-en.json'
 esc = lambda s: html.escape(str(s or ''), quote=True)
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">\n')
+
+# Alle festen Texte der Impuls-Seiten und des Teasers, je Sprache.
+T = {
+    'de': {'kicker': 'Kurz gedacht.', 'h1': 'Kurz gedacht.', 'sub': 'Impulse to go',
+           'intro': 'Gedanken unserer Gäste, die du sofort mitnehmen kannst.', 'mit': 'mit',
+           'mehr': 'Zum Impuls auf YouTube', 'folge': 'Zur ganzen Folge', 'folgt': 'Folge folgt',
+           'laden': 'Video laden · Daten werden erst dann an YouTube übertragen',
+           'laden_aria': 'Video „{t}“ laden und abspielen', 'zitat': '', 'alle': 'Alle Impulse',
+           'leer': 'Noch keine Impulse veröffentlicht.', 'titel': 'Impulse – VUCA Blaster',
+           'pfad': 'impulse/', 'q': ('„', '“')},
+    'en': {'kicker': 'Short thoughts.', 'h1': 'Short thoughts.', 'sub': 'Impulses to go',
+           'intro': 'Thoughts from our guests that you can take with you right away.', 'mit': 'with',
+           'mehr': 'Watch the impulse on YouTube', 'folge': 'Full episode (in German)', 'folgt': 'Episode coming soon',
+           'laden': 'Load video · data is sent to YouTube only after you click',
+           'laden_aria': 'Load and play video “{t}”', 'zitat': 'Translation from the German original',
+           'alle': 'All impulses', 'leer': 'No impulses published yet.', 'titel': 'Impulses – VUCA Blaster',
+           'pfad': 'en/impulse/', 'q': ('“', '”')},
+}
 
 STIL = """<style>
 .impuls-wrap{max-width:1120px;margin:0 auto;padding:36px 32px 80px}
@@ -69,19 +89,29 @@ SKRIPT = """<script>
 """
 
 
-def laden():
-    """Nur freigegebene Impulse mit Video-ID, nach Dateiname sortiert."""
+def laden(lang='de'):
+    """Nur freigegebene Impulse mit Video-ID, nach Dateiname sortiert.
+    Englisch: nur Impulse mit Übersetzung in inhalte/impulse-en.json; Titel, Rolle und Zitat kommen von dort."""
     liste = []
+    en = json.loads(EN_DATEI.read_text(encoding='utf-8')) if EN_DATEI.exists() else {}
     if ORDNER.exists():
         for p in sorted(ORDNER.glob('*.json')):
             d = json.loads(p.read_text(encoding='utf-8'))
             if d.get('freigegeben') is True and d.get('slug') and d.get('video_id'):
+                if lang == 'en':
+                    u = en.get(d['slug'])
+                    if not u:
+                        continue
+                    d = dict(d, titel=u['titel'], rolle=u.get('rolle', d.get('rolle', '')),
+                             learning=u.get('learning', d.get('learning', '')))
                 liste.append(d)
     return liste
 
 
-def karte(d, n, pre):
+def karte(d, n, pre, lang='de'):
+    t = T[lang]
     titel = esc(d['titel'])
+    aria = t['laden_aria'].format(t=titel)
     gast = d.get('gast', '')
     rolle = d.get('rolle', '')
     name = esc(gast)
@@ -91,28 +121,32 @@ def karte(d, n, pre):
     yt = f'https://www.youtube.com/watch?v={esc(d["video_id"])}'
     if d.get('folge_slug') and d.get('folge_nummer'):
         folge = (f'<a class="impuls-btn impuls-btn--gestrichelt" href="{pre}folgen/{esc(d["folge_slug"])}/">'
-                 f'Zur ganzen Folge</a>')
+                 f'{t["folge"]}</a>')
     else:
-        hinweis = esc(d.get('folge_hinweis', 'Folge folgt'))
+        hinweis = esc(d.get('folge_hinweis', t['folgt'])) if lang == 'de' else t['folgt']
         folge = f'<span class="impuls-btn impuls-btn--aus" aria-disabled="true">{hinweis}</span>'
     cover = ''
     if d.get('cover'):
         cover = f'<img class="impuls-cover" src="{pre}{esc(d["cover"])}" alt="" width="640" height="360" loading="lazy">'
     klasse = 'impuls-note' + (' impuls-note--pink' if n % 3 == 1 else '')
+    q1, q2 = t['q']
+    lern = esc(d.get('learning', ''))
+    zitat = f'<p class="impuls-g">{t["zitat"]}</p>' if t['zitat'] else ''
     return f'''    <li class="{klasse}">
       <span class="impuls-tape" aria-hidden="true"></span>
       <div class="impuls-video" data-impuls-video="{esc(d["video_id"])}" data-title="{titel}">
         {cover}
-        <button type="button" class="impuls-play" data-impuls-load aria-label="Video „{titel}“ laden und abspielen">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="{aria}">
           <span class="kreis" aria-hidden="true"></span>
-          <span class="hinweis">Video laden · Daten werden erst dann an YouTube übertragen</span>
+          <span class="hinweis">{t["laden"]}</span>
         </button>
       </div>
       <h2 class="impuls-t">{titel}</h2>
       <p class="impuls-g">{gast_zeile}</p>
-      <p class="impuls-lern">„{esc(d.get("learning", ""))}“</p>
+      <p class="impuls-lern">{q1}{lern}{q2}</p>
+      {zitat}
       <div class="impuls-btns">
-        <a class="impuls-btn" href="{yt}" target="_blank" rel="noopener">Zum Impuls auf YouTube</a>
+        <a class="impuls-btn" href="{yt}" target="_blank" rel="noopener">{t["mehr"]}</a>
         {folge}
       </div>
     </li>'''
@@ -137,57 +171,66 @@ TEASER_STIL = """<style>
 """
 
 
-def teaser_html(pre=''):
+def teaser_html(pre='', lang='de'):
     """Teaser für die Startseite (Variante 3: nummerierte Liste). Leer, solange kein Impuls freigegeben ist."""
-    liste = laden()
+    liste = laden(lang)
     if not liste:
         return ''
+    t = T[lang]
     punkte = ''.join(
-        f'<li><a href="{pre}impulse/"><span class="imp-num">{n:02d}</span>'
+        f'<li><a href="{pre}{t["pfad"]}"><span class="imp-num">{n:02d}</span>'
         f'<span><span class="imp-t">{esc(d["titel"])}</span>'
-        f'<span class="imp-g">mit {esc(d.get("gast", ""))}</span></span>'
+        f'<span class="imp-g">{t["mit"]} {esc(d.get("gast", ""))}</span></span>'
         f'<span class="imp-arrow" aria-hidden="true">→</span></a></li>'
         for n, d in enumerate(liste, 1))
     return f'''<section class="section impuls-teaser" aria-labelledby="impulse-h">
-{TEASER_STIL}  <p class="kicker">Kurz gedacht.</p>
-  <h2 id="impulse-h" class="section-title">Impulse to go</h2>
-  <p class="imp-sub">Gedanken unserer Gäste, die du sofort mitnehmen kannst.</p>
+{TEASER_STIL}  <p class="kicker">{t["kicker"]}</p>
+  <h2 id="impulse-h" class="section-title">{t["sub"]}</h2>
+  <p class="imp-sub">{t["intro"]}</p>
   <ol class="imp-liste">{punkte}</ol>
-  <a class="btn" href="{pre}impulse/">Alle Impulse</a>
+  <a class="btn" href="{pre}{t["pfad"]}">{t["alle"]}</a>
 </section>'''
 
 
-def uebersicht(site, liste):
-    pre = '../'
+def uebersicht(site, liste, lang='de'):
+    t = T[lang]
+    en = lang == 'en'
+    pre = '../../' if en else '../'  # Weg zur Wurzel: en/impulse/ liegt zwei Ebenen tief
     if liste:
-        karten = '\n'.join(karte(d, n, pre) for n, d in enumerate(liste))
+        karten = '\n'.join(karte(d, n, pre, lang) for n, d in enumerate(liste))
         inhalt_liste = f'<ul class="impuls-wall">\n{karten}\n</ul>'
     else:
-        inhalt_liste = '<p>Noch keine Impulse veröffentlicht.</p>'
+        inhalt_liste = f'<p>{t["leer"]}</p>'
     inhalt = f'''
 <main id="inhalt">
 <div class="impuls-wrap">
-  <h1 class="impuls-h1">Kurz gedacht.</h1>
-  <p class="impuls-sub">Impulse to go</p>
-  <p class="impuls-intro">Gedanken unserer Gäste, die du sofort mitnehmen kannst.</p>
+  <h1 class="impuls-h1">{t["h1"]}</h1>
+  <p class="impuls-sub">{t["sub"]}</p>
+  <p class="impuls-intro">{t["intro"]}</p>
   {inhalt_liste}
 </div>
 </main>
 
 '''
-    doc = (head('Impulse – VUCA Blaster', pre, f'{BASE_URL}impulse/', FONTS + STIL) + header(pre) + inhalt
-           + footer(pre) + SKRIPT + '</body>\n</html>\n')
-    (site / 'impulse' / 'index.html').write_text(doc, encoding='utf-8')
+    canon = BASE_URL + ('en/impulse/' if en else 'impulse/')
+    wechsel = '../../impulse/' if en else '../en/impulse/'
+    doc = (head(t['titel'], pre, canon, FONTS + STIL, lang=lang,
+                alternates=(BASE_URL + 'impulse/', BASE_URL + 'en/impulse/'))
+           + header(pre, lang=lang, alt=wechsel) + inhalt + footer(pre, lang) + SKRIPT + '</body>\n</html>\n')
+    ziel = site / ('en' if en else '') / 'impulse'
+    ziel.mkdir(parents=True, exist_ok=True)
+    (ziel / 'index.html').write_text(doc, encoding='utf-8')
 
 
 def seiten(site):
-    """Erzeugt docs/impulse/ neu. Nicht mehr freigegebene Impulse verschwinden dabei."""
-    ziel = site / 'impulse'
-    if ziel.exists():
-        shutil.rmtree(ziel)
-    ziel.mkdir(parents=True)
-    uebersicht(site, laden())
+    """Erzeugt docs/impulse/ und docs/en/impulse/ neu. Nicht mehr freigegebene Impulse verschwinden dabei."""
+    for name in ('impulse', 'en/impulse'):
+        ziel = site / name
+        if ziel.exists():
+            shutil.rmtree(ziel)
+    uebersicht(site, laden('de'), 'de')
+    uebersicht(site, laden('en'), 'en')
 
 
 def urls():
-    return ['impulse/']
+    return ['impulse/', 'en/impulse/']
