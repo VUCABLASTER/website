@@ -678,3 +678,11 @@ html{scroll-padding-top:68px}
 .wtv-zettel{display:flex;justify-content:center}
 .wtv-zettel:nth-child(3n+2) .ad-note{--kipp:1.6deg}
 .wtv-zettel:nth-child(3n) .ad-note{--kipp:-1deg}
+
+/* ---------- Sprachwahl (Flagge + Sprachname, aktuelle Sprache markiert) ---------- */
+.lang-switch{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;margin-left:auto;font-size:15px;font-weight:700}
+.lang-switch a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:2px solid transparent;border-radius:4px;text-decoration:none}
+.lang-switch a[aria-current="true"]{border-color:var(--c-ink);background:var(--c-board)}
+.lang-switch a:hover{border-color:var(--c-petrol);color:var(--c-petrol)}
+.lang-switch .flag{width:24px;height:16px;flex:none;border:1px solid var(--c-frame)}
+@media (min-width:768px){.lang-switch{font-size:17px}}
