@@ -70,13 +70,15 @@ def uebersetzt(folgen, infos, lang_daten=None):
 
 
 def _eintrag(f, info, en, hat_bild, pre):
+    st = en.get('staffel', '')
+    st = en.get('staffel', '')
     titel = _titel(en, f)
     werte = _werte(info)
     chips = ''.join(f'<span class="value">{WERT_EN.get(w, w)}</span>' for w in werte)
     bild_html = _bild(pre, f['nr'], '') if hat_bild.get(f['nr']) else ''
     teaser = f'<p class="enf-note">{esc(en["teaser"])}</p>' if en.get('teaser') else ''
     gast = f'<p class="enf-guest">with {esc(info["gast"])}{", " + esc(en["rolle"]) if en.get("rolle") else ""}</p>' if info.get('gast') else ''
-    return f'''    <li class="enf-item" data-nr="{f["nr"]}" data-werte="{" ".join(werte)}" data-staffel="" data-jahr="{f["datum"].year}" data-text="{esc((titel + " " + (en.get("teaser") or "") + " " + (info.get("gast") or "")).lower())}">
+    return f'''    <li class="enf-item" data-nr="{f["nr"]}" data-werte="{" ".join(werte)}" data-staffel="{st}" data-jahr="{f["datum"].year}" data-text="{esc((titel + " " + (en.get("teaser") or "") + " " + (info.get("gast") or "")).lower())}">
       <a href="{f["slug"]}/" tabindex="-1" aria-hidden="true">{bild_html}</a>
       <div>
         <p class="enf-meta">#{f["nr"]} · {datum_en(f["datum"])}{f" · {f['minuten']} min" if f.get("minuten") else ""}</p>
@@ -116,6 +118,7 @@ def schreiben(site, folgen, infos, hat_bild):
   <form class="enf-tools" data-archiv-tools hidden role="search" onsubmit="return false">
     <div><label for="suche">Search</label><input id="suche" type="search" placeholder="Guest, topic …" autocomplete="off" data-filter="text"></div>
     <div><label for="f-wert">Value</label><select id="f-wert" data-filter="wert"><option value="">All</option>{werte_opt}</select></div>
+    <div><label for="f-staffel">Season</label><select id="f-staffel" data-filter="staffel"><option value="">All</option><option value="mut">Courage</option><option value="optimismus">Optimism</option></select></div>
     <div><label for="f-jahr">Year</label><select id="f-jahr" data-filter="jahr"><option value="">All</option>{jahr_opt}</select></div>
     <p data-archiv-anzahl aria-live="polite">{len(liste)} episodes</p>
   </form>
