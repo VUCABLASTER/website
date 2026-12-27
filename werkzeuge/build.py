@@ -25,7 +25,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout
 from layout import REPO, SPOTIFY, APPLE, BASE_URL, head, header, footer, nav_items, leiste
-import unterseiten, gewinnspiel, plattformen, transkripte, entwurf, werbetest, impuls, startseite_en
+import unterseiten, gewinnspiel, plattformen, transkripte, entwurf, werbetest, impuls, startseite_en, archiv_en
 
 FEED_URL = 'https://evjjod.podcaster.de/vucablaster.rss'
 APPLE_ID = '1541461336'
@@ -649,7 +649,7 @@ def nicht_indexieren(ordner):
 
 
 def sitemap(site, folgen):
-    urls = ['', 'folgen/', 'impressum/', 'datenschutz/'] + [f'folgen/{f["slug"]}/' for f in folgen] + impuls.urls() + ['en/']
+    urls = ['', 'folgen/', 'impressum/', 'datenschutz/'] + [f'folgen/{f["slug"]}/' for f in folgen] + impuls.urls() + ['en/'] + archiv_en.urls(folgen)
     body = ''.join(f'  <url><loc>{BASE_URL}{u}</loc></url>\n' for u in urls)
     (site / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n', encoding='utf-8')
     robots = site / 'robots.txt'
@@ -705,6 +705,7 @@ def main():
     folgenseiten(site, folgen, infos, staffeln, hat_bild)
     impuls.seiten(site)
     startseite_en.schreiben(site)
+    archiv_en.schreiben(site, folgen, infos, hat_bild)
     if not layout.ARCHIV_VERLINKT:
         nicht_indexieren([site / 'en'])
     werbetest.testseiten(site, folgen)
