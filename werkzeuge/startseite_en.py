@@ -1,151 +1,227 @@
-"""Englische Startseite (/en/). Texte und aktuelle Folge: inhalte/startseite-en.json (Entwurf, Team-Freigabe ausstehend).
-Eigenständige Seite, nicht aus der deutschen Startseite abgeleitet. Keine Werbetests, kein Player, kein Drittanbieter
-beim Laden. Der Impuls-Teaser kommt aus impuls.teaser_html(lang='en')."""
-import html, json
-from layout import REPO, BASE_URL, head, header, footer
+"""Englische Startseite (/en/) im deutschen Design.
+
+Grundlage ist die bereits gebaute deutsche Startseite (site/index.html). Ihr Markup (Klassen, Stil, Skripte)
+wird übernommen. Dynamische Blöcke (Player-Leiste, Hero-Notiz, aktuelle Folge, Archiv, Impulse) werden auf
+Englisch neu erzeugt, feste Texte über TEXTE_EN ersetzt. Texte: inhalte/startseite-en.json.
+Keine Drittanfragen beim Laden, keine Werbetests, Player wie auf der deutschen Seite erst nach Klick.
+"""
+import html, json, re
+from pathlib import Path
+from layout import REPO, BASE_URL, head, header, footer, version
 import impuls
 
 DATEI = REPO / 'inhalte' / 'startseite-en.json'
+MAIN_JS = f'<script src="../assets/js/main.js?v={version("js/main.js")}" defer></script>\n'
 esc = lambda s: html.escape(str(s or ''), quote=True)
 
 
-def _absatz(text):
-    """Nur **fett** wird übernommen, sonst Text."""
-    import re
-    s = esc(text)
-    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+def norm(s):
+    """Vergleichsform eines Textknotens: ohne weiche Trennzeichen, Leerraum zusammengezogen."""
+    return ' '.join(s.replace('\u00ad', '').replace('&shy;', '').split())
 
 
-STIL = """<style>
-.en-wrap{max-width:1120px;margin:0 auto;padding:48px 32px 80px}
-.en-hero h1{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(56px,9vw,104px);line-height:.92;letter-spacing:-.03em;margin:0 0 12px}
-.en-hero .tag{font-size:clamp(20px,2.4vw,28px);max-width:30ch;margin:0 0 18px;line-height:1.25}
-.en-hero .aus{font-size:15px;opacity:.75;margin:0 0 20px}
-.en-hero .meta{font-weight:600;margin:0 0 24px}
-.en-sec{padding:56px 0;border-top:1px solid #e5e5df}
-.en-sec h2{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin:6px 0 16px}
-.en-kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
-.en-lead{font-size:18px;max-width:62ch;line-height:1.5;margin:0 0 20px}
-.en-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
-.en-learn{padding-left:22px}
-.en-learn li{margin-bottom:10px;line-height:1.45}
-.en-btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.en-btn{display:inline-block;text-decoration:none;color:#161616;border:2px solid #161616;font-weight:600;font-size:15px;padding:9px 16px}
-.en-btn:hover{background:#161616;color:#fff}
-.en-btn--dash{border-style:dashed}
-.en-note{font-size:14px;opacity:.8;margin:6px 0}
-.en-hosts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;list-style:none;padding:0;margin:0}
-.en-hosts img{width:100%;height:auto;display:block;margin-bottom:14px}
-.en-hosts h3{font-family:"Archivo",sans-serif;font-size:24px;margin:0 0 4px}
-.en-hosts .r{font-weight:600;margin:0 0 10px}
-.en-buchst{list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}
-.en-buchst li{display:grid;grid-template-columns:44px 1fr;gap:10px}
-.en-buchst b{font-family:"Archivo",sans-serif;font-size:32px;line-height:1}
-.en-motiv{width:100%;height:auto;margin:20px 0}
-a{color:inherit}
-@media (max-width:820px){.en-grid{grid-template-columns:1fr}.en-wrap{padding:32px 20px 64px}}
-</style>
-"""
+def textfeste(d):
+    """Deutsche Festtexte (normalisiert) -> englische Fassung. Werte stammen aus startseite-en.json."""
+    t, f = d['texte'], d['aktuelle_folge']
+    h = t['hosts']
+    return {
+        'Impulse to go': 'Impulses to go',
+        'Aussprache: Wuka Blaster': t['aussprache'],
+        '„Die Welt ist komplex. Wir sehen darin': '“' + t['tagline'],
+        'Gestaltungsraum': '',
+        '.“': '',
+        'hier reinhören!': 'listen here!',
+        '72 Folgen seit 2020': t['hero_folgen'],
+        'Wer spricht hier?': t['hosts_h'],
+        'Host · Change Manager und Coach': h[0]['rolle'],
+        h[0]['text']: h[0]['text'],
+        'Manuel auf LinkedIn': h[0]['link_text'],
+        'Co-Host · Innovationsmanager': h[1]['rolle'],
+        'Sebastian auf LinkedIn': h[1]['link_text'],
+        'Lust auf ein Gespräch?': t['kontakt_h'],
+        'Für Gastanfragen und Ideen zu neuen Folgen erreichst du uns per E-Mail.': t['kontakt_text'],
+        'Schreib uns': t['kontakt_btn'],
+        'VUCA Blaster auf LinkedIn': t['linkedin'],
+        'Was ist ein VUCA Blaster?': t['ueber_h'],
+        'Über uns': 'About us',
+        'Substantiv': t['ueber_wortart'],
+        'Ein VUCA Blaster begegnet einer unübersichtlichen Welt mit Neugier, Mut, Optimismus und Authentizität. Surft auf dem Chaos, statt darin unterzugehen. Gestaltet Veränderung aktiv mit und bringt Menschen durch verbindende Kommunikation zusammen.': t['ueber_def'],
+        'Die Welt wird schneller, komplexer und manchmal ziemlich unübersichtlich. Seit 2020 sprechen wir im VUCA BLASTER mit Menschen aus Wissenschaft, Wirtschaft, Psychologie, Sport und Gesellschaft darüber, wie wir mit Veränderung und Unsicherheit umgehen können. Es geht um Mut, Selbstwirksamkeit, Führung, Zusammenarbeit und Optimismus. Wir suchen Geschichten und konkrete Impulse, die im Arbeitsleben und darüber hinaus helfen.': t['ueber_text'],
+        'Was heißt VUCA?': t['vuca_h'],
+        'VUCA beschreibt die Welt, in der wir arbeiten:': t['vuca_text'].split(':** ')[0].replace('**', '') + ':',
+        'Volatility (schnelle Veränderung), Uncertainty (Unsicherheit), Complexity (Komplexität), Ambiguity (Mehrdeutigkeit). Vieles lässt sich kaum planen.': t['vuca_text'].split(':** ', 1)[1],
+        'Die Umdeutung zeigt, was daraus folgt:': t['umdeutung_h'] + ':',
+        'Arndt Pechstein liest die Buchstaben als Antwort. Wer VUCA nur als Bedrohung sieht, bleibt im Problem. Die neuen Begriffe zeigen, worauf es ankommt.': t['umdeutung_text'],
+        'Aus Problem wird Antwort: Vision, Upskilling, Collaboration, Agilität.': t['aus_problem'],
+        'Vision statt Volatilität: ein Fixpunkt, wenn sich alles verändert.': t['buchstaben'][0][1],
+        'Upskilling statt Unsicherheit: Potenziale entfalten.': t['buchstaben'][1][1],
+        'Collaboration statt Komplexität: gemeinsam denken.': t['buchstaben'][2][1],
+        'Agilität statt Ambiguität: anpassungsfähig bleiben.': t['buchstaben'][3][1],
+        'Umdeutung nach Arndt Pechstein,': 'Reframing after Arndt Pechstein,',
+        'Folge #15': 'episode #15 (in German)',
+        'VUCA BLASTER – Die Welt ist komplex. Wir sehen darin Gestaltungsraum.': 'VUCA BLASTER – ' + t['tagline'],
+        'Die Welt ist komplex. Wir sehen darin Gestaltungsraum.': t['tagline'],
+        'Manuel Wyszynski beschäftigt sich als Change Manager und Coach damit, wie Menschen Veränderung gestalten und Erfüllung in ihrer Arbeit finden. Im VUCA BLASTER stellt er neugierige Fragen und verbindet Menschen und Ideen.': h[0]['text'],
+        'Sebastian Oremek arbeitet an digitalen Innovationen für die Energiewende. Als Co-Host des VUCA BLASTER interessiert ihn, wie neue Ideen entstehen und Menschen Veränderungen gestalten.': h[1]['text'],
+    }
 
 
-def inhalt(lang_pre='../'):
-    d = json.loads(DATEI.read_text(encoding='utf-8'))
+ATTR_EN = {
+    'Hauptnavigation': 'Main navigation',
+    'Illustration einer VUCA Blasterin mit Kopfhörern und Mikrofon, daneben die Worte Mut, Neugier, Zuversicht': None,
+    'Video VUCA BLASTER – Die Welt ist komplex. Wir sehen darin Gestaltungsraum. laden und abspielen': 'Load and play video: VUCA BLASTER – ',
+    'Manuel Wyszynski': 'Manuel Wyszynski',
+    'Sebastian Oremek': 'Sebastian Oremek',
+}
+
+
+def uebersetzen_text(main, d):
+    t, f = d['texte'], d['aktuelle_folge']
+    festes = textfeste(d)
+
+    def knoten(m):
+        roh = m.group(1)
+        key = norm(roh)
+        if not key:
+            return m.group(0)
+        if key in festes:
+            neu = festes[key]
+            return '>' + (neu if neu else '') + '<'
+        return m.group(0)
+
+    main = re.sub(r'>([^<>]+)<', knoten, main)
+    # Attribute: alt, aria-label, mailto-Betreff
+    main = re.sub(r'(alt|aria-label)="([^"]*)"', lambda m: f'{m.group(1)}="{attribut(m.group(2), t, f)}"', main)
+    main = main.replace('subject=Gastanfrage%20VUCA%20Blaster', 'subject=Guest%20request%20VUCA%20Blaster')
+    main = main.replace('VUCA BLASTER – Die Welt ist komplex. Wir sehen darin Gestaltungsraum.', 'VUCA BLASTER – ' + t['tagline'])
+    # Pfade: die Seite liegt unter en/, daher eine Ebene höher für Dateien der Wurzel
+    main = re.sub(r'(src|href)="assets/', r'\1="../assets/', main)
+    main = re.sub(r'href="(datenschutz|impressum)/"', r'href="../\1/"', main)
+    main = main.replace('href="folgen/"', 'href="folgen/"')
+    return main
+
+
+def attribut(wert, t, f):
+    if wert == 'Illustration einer VUCA Blasterin mit Kopfhörern und Mikrofon, daneben die Worte Mut, Neugier, Zuversicht':
+        return esc(t['motiv_alt'])
+    if wert.startswith('Video VUCA BLASTER'):
+        return 'Load and play video: VUCA BLASTER – ' + t['tagline']
+    if wert == 'Hauptnavigation':
+        return 'Main navigation'
+    return wert
+
+
+def ersetzen(text, name, neu):
+    muster = re.compile(r'<!-- ' + name + r':START.*?<!-- ' + name + r':ENDE -->', re.S)
+    if not muster.search(text):
+        raise SystemExit(f'Fehler: Markierung {name} fehlt')
+    return muster.sub(lambda m: neu, text, count=1)
+
+
+def bloecke(d):
+    """Dynamische Blöcke auf Englisch, Markup wie auf der deutschen Seite."""
     f, t = d['aktuelle_folge'], d['texte']
-    pre = lang_pre
-    plattformen = ''.join(f'<a class="en-btn" href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in f['plattformen'])
-    learnings = ''.join(f'<li>{esc(x)}</li>' for x in f['learnings'])
-    buchst = ''.join(f'<li><b aria-hidden="true">{esc(k)}</b><span>{esc(v)}</span></li>' for k, v in t['buchstaben'])
-    hosts = ''.join(
-        f'''<li><img src="{pre}assets/img/{esc(h["bild"])}" alt="{esc(h["name"])}" width="640" height="640" loading="lazy">
-      <h3>{esc(h["name"])}</h3><p class="r">{esc(h["rolle"])}</p><p>{esc(h["text"])}</p>
-      <p><a href="{esc(h["link"])}" target="_blank" rel="noopener">{esc(h["link_text"])}</a></p></li>'''
-        for h in t['hosts'])
-    impuls_teil = impuls.teaser_html(pre, 'en')
-    return f'''
-<main id="inhalt">
-<div class="en-wrap">
-
-<section class="en-hero" aria-labelledby="en-h1">
-  <h1 id="en-h1">VUCA Blaster</h1>
-  <p class="aus">{esc(t["aussprache"])}</p>
-  <p class="tag">“{esc(t["tagline"])}”</p>
-  <p class="meta">{esc(t["hero_folgen"])}</p>
-</section>
-
-<section class="en-sec" aria-labelledby="aktuell-h">
-  <p class="en-kicker">{esc(t["aktuell_kicker"])} · #{f["nr"]} · <time datetime="{esc(f["datum"])}">{esc(f["datum_anzeige"])}</time></p>
-  <div class="en-grid">
-    <div>
-      <h2 id="aktuell-h">{esc(f["titel"])}</h2>
-      <p class="en-lead">with {esc(f["gast"])} · {esc(f["wert"])}</p>
-      <p class="en-note">{esc(t["aktuell_hinweis"])}</p>
-      <div class="en-btns">{plattformen}</div>
-      <p><a href="{pre}folgen/{esc(f["slug"])}/">{esc(t["aktuell_folge"])}</a> · <a href="{esc(f["mp3"])}">{esc(t["aktuell_mp3"])}</a></p>
-    </div>
-    <div>
-      <h3>{esc(t["learnings_h"])}</h3>
-      <ol class="en-learn">{learnings}</ol>
+    nr, titel, gast = f['nr'], f['titel'], f['gast']
+    mp3 = esc(f['mp3'])
+    plattf = ''.join(f'<a class="btn" href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in f['plattformen'])
+    werte = ''.join(f'<li class="value value--main"><span class="dot" aria-hidden="true"></span>{esc(f["wert"].split(" · ")[0])} · main value</li>' if i == 0
+                    else '' for i in range(1))
+    learn = ''.join(f'<li class="sticky"><span class="sticky-no" aria-hidden="true">{i + 1}</span>'
+                    f'<span class="sticky-text">{esc(x)}</span></li>' for i, x in enumerate(f['learnings'][:3]))
+    player = f'''<!-- PLAYER-LEISTE:START (englische Fassung, aus startseite-en.json) -->
+<section class="now-bar" aria-label="Listen to the latest episode">
+  <div class="now-bar-in" data-player data-src="{mp3}" data-title="#{nr} – {esc(titel)}">
+    <span class="now-chip">New · #{nr}</span>
+    <p class="now-title">{esc(titel)} <span>with {esc(gast)}</span></p>
+    <div class="now-play">
+      <button type="button" class="now-btn" data-player-load hidden><svg width="11" height="13" viewBox="0 0 10 12" aria-hidden="true" focusable="false"><path d="M0 0 L10 6 L0 12 Z"/></svg>Listen now</button>
+      <a class="now-btn" data-player-fallback href="{mp3}">Listen now (MP3)</a>
+      <p class="now-note" data-player-note>When you start, data is sent to podcaster.de · <a href="../datenschutz/">Privacy</a></p>
     </div>
   </div>
 </section>
-
-{impuls_teil}
-
-<section class="en-sec" aria-labelledby="archiv-h">
-  <p class="en-kicker">{esc(t["archiv_kicker"])}</p>
-  <h2 id="archiv-h">{esc(t["archiv_h"])}</h2>
-  <p class="en-lead">{esc(t["archiv_text"])}</p>
-  <a class="en-btn" href="{pre}folgen/">{esc(t["archiv_btn"])}</a>
+<!-- PLAYER-LEISTE:ENDE -->'''
+    hero = f'''<!-- HERO-NOTIZ:START (englische Fassung) -->
+    <a class="hero-note" href="#aktuell">
+      <span class="magnet" aria-hidden="true"></span>
+      <span class="n-kick">New · #{nr}</span>
+      <span class="n-title">{esc(titel)}</span>
+      <span class="n-guest">with {esc(gast)} →</span>
+    </a>
+    <!-- HERO-NOTIZ:ENDE -->'''
+    aktuell = f'''<!-- AKTUELLE-FOLGE:START (englische Fassung, aus startseite-en.json) -->
+<section id="aktuell" class="section current" aria-labelledby="aktuell-h">
+  <div class="current-grid">
+    <div class="current-main">
+      <p class="ep-meta"><span class="chip">{esc(t["aktuell_kicker"])}</span><span class="muted">#{nr} · <time datetime="{esc(f["datum"])}">{esc(f["datum_anzeige"])}</time></span></p>
+      <h2 id="aktuell-h" class="ep-title"><span class="sr-only">#{nr} – </span>{esc(titel)}</h2>
+      <div class="guest"><div><p class="guest-name">with {esc(gast)}</p></div></div>
+      <ul class="values" aria-label="Values of this episode"><li class="value value--main"><span class="dot" aria-hidden="true"></span>{esc(f["wert"])}</li></ul>
+      <p class="label listen-label">{esc(t["aktuell_h"])}</p>
+      <div class="btn-row">{plattf}</div>
+      <p class="hint">{esc(t["aktuell_hinweis"])}</p>
+      <a class="host-link" href="folgen/{esc(f["slug"])}/">Read more about episode #{nr}</a>
+    </div>
+    <div class="current-side">
+      <div class="player" data-player data-src="{mp3}" data-title="#{nr} – {esc(titel)}">
+        <h3 class="player-title">Player</h3>
+        <p><span data-player-status>The player has not been loaded yet.</span> Loading it sends data to podcaster.de. More in the <a href="../datenschutz/">privacy policy</a>.</p>
+        <button type="button" class="btn-outline" data-player-load hidden><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true" focusable="false"><path d="M0 0 L10 6 L0 12 Z"/></svg>Load audio player</button>
+        <a class="btn-outline" data-player-fallback href="{mp3}">{esc(t["aktuell_mp3"])}</a>
+      </div>
+    </div>
+  </div>
+  <div class="learnings">
+    <h3 class="label">{esc(t["learnings_h"])}</h3>
+    <ol class="stickies" role="list">{learn}</ol>
+  </div>
 </section>
-
-<section id="ueber-uns" class="en-sec" aria-labelledby="ueber-h">
-  <p class="en-kicker">About</p>
-  <h2 id="ueber-h">{esc(t["ueber_h"])}</h2>
-  <p class="en-lead"><strong>{esc(t["ueber_wort"])}</strong> · {esc(t["ueber_wortart"])}</p>
-  <p class="en-lead">{esc(t["ueber_def"])}</p>
-  <p class="en-lead">{esc(t["ueber_text"])}</p>
-  <h3>{esc(t["vuca_h"])}</h3>
-  <p class="en-lead">{_absatz(t["vuca_text"])}</p>
-  <h3>{esc(t["umdeutung_h"])}</h3>
-  <p class="en-lead">{esc(t["umdeutung_text"])}</p>
-  <p class="en-lead">{esc(t["aus_problem"])}</p>
-  <ul class="en-buchst">{buchst}</ul>
-  <p class="en-note">{esc(t["umdeutung_quelle"])}: <a href="{pre}folgen/15-vuca-positiv-umdeuten-welche-strategien-koennen-dir-helfen/">#15</a></p>
-  <img class="en-motiv" src="{pre}assets/img/vuca-blaster-motiv.jpg" alt="{esc(t["motiv_alt"])}" width="1200" height="800" loading="lazy">
+<!-- AKTUELLE-FOLGE:ENDE -->'''
+    archiv = f'''<!-- ARCHIV:START (englische Fassung) -->
+<section id="archiv" class="section archive-teaser" aria-labelledby="archiv-h">
+  <p class="kicker">{esc(t["archiv_kicker"])}</p>
+  <h2 id="archiv-h" class="section-title">{esc(t["archiv_h"])}</h2>
+  <p class="archive-teaser-text">{esc(t["archiv_text"])}</p>
+  <a class="btn" href="folgen/">{esc(t["archiv_btn"])}</a>
 </section>
-
-<section class="en-sec" aria-labelledby="hosts-h">
-  <p class="en-kicker">Hosts</p>
-  <h2 id="hosts-h">{esc(t["hosts_h"])}</h2>
-  <ul class="en-hosts">{hosts}</ul>
-</section>
-
-<section id="kontakt" class="en-sec" aria-labelledby="kontakt-h">
-  <p class="en-kicker">Contact</p>
-  <h2 id="kontakt-h">{esc(t["kontakt_h"])}</h2>
-  <p class="en-lead">{esc(t["kontakt_text"])}</p>
-  <a class="en-btn" href="mailto:hello@vucablaster.com?subject={esc(t["kontakt_betreff"]).replace(" ", "%20")}">{esc(t["kontakt_btn"])}</a>
-  <p class="en-note">hello@vucablaster.com · <a href="https://www.linkedin.com/showcase/vucablaster/" target="_blank" rel="noopener">{esc(t["linkedin"])}</a></p>
-</section>
-
-</div>
-</main>
-
-'''
+<!-- ARCHIV:ENDE -->'''
+    return player, hero, aktuell, archiv
 
 
-def schreiben(site):
-    """Erzeugt site/en/index.html. Ohne inhalte/startseite-en.json passiert nichts."""
-    if not DATEI.exists():
+def uebersetzen(de_html, d):
+    # Der Inhaltsbereich reicht vom Ende des Kopfes bis zum Fuß: die Markierungen für Player, Hero, Impulse
+    # und Archiv stehen in der deutschen Seite zwischen </header> und <main>.
+    m = re.search(r'</header>(.*?)<footer class="site-foot"', de_html, re.S)
+    if not m:
+        raise SystemExit('Fehler: Kopf- oder Fußmarkierung in der deutschen Startseite nicht gefunden')
+    main = m.group(1)
+    # Verweise auf deutsche Folgenseiten im Fließtext zeigen auf die Wurzel, nicht auf en/folgen/
+    main = re.sub(r'href="folgen/(\d+-)', r'href="../folgen/\1', main)
+    player, hero, aktuell, archiv = bloecke(d)
+    main = ersetzen(main, 'PLAYER-LEISTE', player)
+    main = ersetzen(main, 'HERO-NOTIZ', hero)
+    main = ersetzen(main, 'AKTUELLE-FOLGE', aktuell)
+    main = ersetzen(main, 'ARCHIV', archiv)
+    impuls_block = f'<!-- IMPULS:START (englisch) -->{impuls.teaser_html("../", "en")}<!-- IMPULS:ENDE -->'
+    main = ersetzen(main, 'IMPULS', impuls_block)
+    main = re.sub(r'<!-- WERBETEST:START.*?<!-- WERBETEST:ENDE -->', '', main, flags=re.S)
+    main = re.sub(r'<p class="hero-meta">.*?</p>', f'<p class="hero-meta">{esc(d["texte"]["hero_folgen"])}</p>', main, count=1, flags=re.S)
+    main = uebersetzen_text(main, d)
+    return main
+
+
+def schreiben(site, daten=DATEI):
+    """Erzeugt site/en/index.html aus der fertigen deutschen Startseite (site/index.html)."""
+    if not daten.exists():
         return
-    d = json.loads(DATEI.read_text(encoding='utf-8'))
-    titel = 'VUCA Blaster – Podcast on uncertainty, change and room to shape'
-    pre = '../'
-    canon = BASE_URL + 'en/'
-    doc = (head(titel, pre, canon, '', lang='en', alternates=(BASE_URL, BASE_URL + 'en/'))
-           + header(pre, lang='en', alt='../')
-           + inhalt(pre) + footer(pre, 'en') + '</body>\n</html>\n')
-    doc = doc.replace('</head>', STIL + '</head>', 1)
+    d = json.loads(Path(daten).read_text(encoding='utf-8'))
+    de_html = (site / 'index.html').read_text(encoding='utf-8')
+    body = uebersetzen(de_html, d)
+    skripte = ''.join(re.findall(r'<script>.*?</script>', de_html, re.S))
+    titel = 'VUCA Blaster – Podcast on courage, change and room to shape'
+    doc = (head(titel, '../', BASE_URL + 'en/', MAIN_JS, lang='en', alternates=(BASE_URL, BASE_URL + 'en/'))
+           + header('../', lang='en', alt='../')
+           + body + '\n' + footer('../', 'en') + skripte + '</body>\n</html>\n')
     ziel = site / 'en'
     ziel.mkdir(parents=True, exist_ok=True)
     (ziel / 'index.html').write_text(doc, encoding='utf-8')
