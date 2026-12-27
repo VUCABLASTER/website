@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulses – VUCA Blaster</title>
+<link rel="canonical" href="https://vucablaster.de/en/impulse/">
+<link rel="alternate" hreflang="de" href="https://vucablaster.de/impulse/">
+<link rel="alternate" hreflang="en" href="https://vucablaster.de/en/impulse/">
+<link rel="alternate" hreflang="x-default" href="https://vucablaster.de/impulse/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css?v=68c83446">
+<script src="../../assets/js/nav.js?v=d2180a8e" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+.impuls-wrap{max-width:1120px;margin:0 auto;padding:36px 32px 80px}
+.impuls-h1{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(48px,8vw,88px);line-height:.95;letter-spacing:-.03em;margin:0 0 4px}
+.impuls-sub{font-family:"Caveat",cursive;font-size:64px;line-height:1;margin:0 0 8px;color:var(--c-ink)}
+.impuls-intro{font-size:18px;max-width:60ch;margin:0 0 56px;opacity:.85}
+.impuls-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:56px 36px;list-style:none;margin:0;padding:0}
+.impuls-note{position:relative;background:#fff1a8;padding:26px 22px 24px;box-shadow:0 10px 18px rgba(0,0,0,.09),0 2px 4px rgba(0,0,0,.06);transform:rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;display:flex;flex-direction:column;gap:14px;color:#161616}
+.impuls-note--pink{background:#f6cfe0}
+.impuls-note:nth-child(odd){--r:-1.2deg}
+.impuls-note:nth-child(even){--r:1deg}
+.impuls-note:hover,.impuls-note:focus-within{transform:rotate(0) translateY(-6px);box-shadow:0 22px 30px rgba(0,0,0,.15)}
+.impuls-tape{position:absolute;top:-14px;left:50%;width:100px;height:28px;background:rgba(232,221,190,.9);transform:translateX(-50%) rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.impuls-video{position:relative;width:100%;aspect-ratio:16/9;border:2px solid #161616;background:repeating-linear-gradient(45deg,#e9e9df 0 10px,#f3f3eb 10px 20px)}
+.impuls-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.impuls-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.impuls-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;font:inherit;color:#161616;padding:0}
+.impuls-play span.kreis{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#161616;display:grid;place-items:center;transition:transform .25s ease}
+.impuls-play:hover span.kreis{transform:translate(-50%,-50%) scale(1.08)}
+.impuls-play span.kreis::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.impuls-play .hinweis{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;font-size:12px;padding:3px 8px;text-align:left}
+.impuls-t{font-family:"Archivo",sans-serif;font-size:22px;line-height:1.15;margin:0;font-weight:700}
+.impuls-g{font-size:14px;margin:0;opacity:.8}
+.impuls-g a{color:inherit}
+.impuls-lern{font-family:"Caveat",cursive;font-size:25px;line-height:1.15;margin:0}
+.impuls-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.impuls-btn{display:inline-block;text-decoration:none;color:#161616;border:2px solid #161616;background:transparent;font-weight:600;font-size:15px;padding:9px 16px;transition:background .2s ease,color .2s ease}
+.impuls-btn:hover{background:#161616;color:#fff}
+.impuls-btn--gestrichelt{border-style:dashed}
+.impuls-btn--aus{border-style:dashed;opacity:.55;cursor:not-allowed}
+.impuls-btn--aus:hover{background:transparent;color:#161616}
+@media (max-width:760px){.impuls-wrap{padding:28px 20px 64px}.impuls-sub{font-size:44px}}
+@media (prefers-reduced-motion:reduce){.impuls-note,.impuls-play span.kreis{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<div class="page">
+
+<header class="site-head">
+  <a class="wordmark" href="../../en/">VUCA Blaster</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="../../en/folgen/">All episodes</a></li>
+      <li><a href="../../en/impulse/">Impulses</a></li>
+      <li><a href="../../en/#ueber-uns">About us</a></li>
+      <li class="guest-li"><a class="guest-note" href="../../en/#kontakt">For guests</a></li>
+      <li><a href="../../en/#kontakt">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="lang-switch" href="../../impulse/" lang="de" hreflang="de">DE</a>
+</header>
+
+<main id="inhalt">
+<div class="impuls-wrap">
+  <h1 class="impuls-h1">Short thoughts.</h1>
+  <p class="impuls-sub">Impulses to go</p>
+  <p class="impuls-intro">Thoughts from our guests that you can take with you right away.</p>
+  <ul class="impuls-wall">
+    <li class="impuls-note">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="D7Ka0gKriTI" data-title="Want to be more creative? Do it differently!">
+        <img class="impuls-cover" src="../../assets/impulse/alpay-efe-kreativer-werden.png" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “Want to be more creative? Do it differently!”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">Want to be more creative? Do it differently!</h2>
+      <p class="impuls-g"><a href="https://www.alpayefe.com/" target="_blank" rel="noopener">Alpay Efe</a> · Painter and art creator</p>
+      <p class="impuls-lern">“Take something from your everyday life and do it in a completely different way: a different order, a different approach, different tools.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=D7Ka0gKriTI" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <span class="impuls-btn impuls-btn--aus" aria-disabled="true">Episode coming soon</span>
+      </div>
+    </li>
+    <li class="impuls-note impuls-note--pink">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="-Mjikf-X19Y" data-title="Never mumble again? Try this speech trick!">
+        <img class="impuls-cover" src="../../assets/impulse/anne-kuehl-nie-wieder-nuscheln.jpg" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “Never mumble again? Try this speech trick!”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">Never mumble again? Try this speech trick!</h2>
+      <p class="impuls-g"><a href="https://annekuehl.de/" target="_blank" rel="noopener">Anne Kühl</a> · Certified speaker and speech coach</p>
+      <p class="impuls-lern">“A small warm-up exercise for your mouth and your voice.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=-Mjikf-X19Y" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <a class="impuls-btn impuls-btn--gestrichelt" href="../../folgen/63-warum-schweigen-nicht-immer-ein-mutproblem-ist-mit-anne-kuehl/">Full episode (in German)</a>
+      </div>
+    </li>
+    <li class="impuls-note">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="X6Xtxb6HXZ4" data-title="Not ready? Doesn&#x27;t matter!">
+        <img class="impuls-cover" src="../../assets/impulse/antonia-ruede-passul-nicht-bereit.png" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “Not ready? Doesn&#x27;t matter!”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">Not ready? Doesn&#x27;t matter!</h2>
+      <p class="impuls-g"><a href="https://antoniaexploringearth.de/" target="_blank" rel="noopener">Antonia Rüede-Passul</a> · Professional slackliner and speaker</p>
+      <p class="impuls-lern">“Say yes, learn on the way, even if you don&#x27;t feel ready.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=X6Xtxb6HXZ4" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <span class="impuls-btn impuls-btn--aus" aria-disabled="true">Episode coming soon</span>
+      </div>
+    </li>
+    <li class="impuls-note">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="qXt8Xm_KF7M" data-title="The great luxury: what you don&#x27;t have to carry">
+        <img class="impuls-cover" src="../../assets/impulse/christine-thuermer-leicht-unterwegs.jpg" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “The great luxury: what you don&#x27;t have to carry”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">The great luxury: what you don&#x27;t have to carry</h2>
+      <p class="impuls-g"><a href="https://christinethuermer.de/" target="_blank" rel="noopener">Christine Thürmer</a> · Long-distance hiker and non-fiction author</p>
+      <p class="impuls-lern">“The greatest luxury is not what you carry with you, but what you don&#x27;t have to carry.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=qXt8Xm_KF7M" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <span class="impuls-btn impuls-btn--aus" aria-disabled="true">Episode coming soon</span>
+      </div>
+    </li>
+    <li class="impuls-note impuls-note--pink">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="66cxFzbRElY" data-title="This trick helps you find your real voice!">
+        <img class="impuls-cover" src="../../assets/impulse/claudia-jahn-echte-stimme.jpg" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “This trick helps you find your real voice!”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">This trick helps you find your real voice!</h2>
+      <p class="impuls-g"><a href="https://astik.ch/" target="_blank" rel="noopener">Claudia Jahn</a> · Actress, voice artist and executive coach</p>
+      <p class="impuls-lern">“Find your personal pitch, the one where you speak relaxed and naturally.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=66cxFzbRElY" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <a class="impuls-btn impuls-btn--gestrichelt" href="../../folgen/62-warum-echter-mut-mit-stimmigkeit-beginnt-mit-claudia-jahn/">Full episode (in German)</a>
+      </div>
+    </li>
+    <li class="impuls-note">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="SHn8-_LW0VQ" data-title="18% more risk? How numbers mislead us">
+        <img class="impuls-cover" src="../../assets/impulse/gigerenzer-risikokompetenz.jpg" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “18% more risk? How numbers mislead us”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">18% more risk? How numbers mislead us</h2>
+      <p class="impuls-g"><a href="https://www.gerd-gigerenzer.com/" target="_blank" rel="noopener">Gerd Gigerenzer</a> · Director of the Harding Center for Risk Literacy, decision and risk researcher</p>
+      <p class="impuls-lern">“How you can learn to live with uncertainty.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=SHn8-_LW0VQ" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <a class="impuls-btn impuls-btn--gestrichelt" href="../../folgen/65-der-mut-sich-zu-entscheiden-mit-gerd-gigerenzer/">Full episode (in German)</a>
+      </div>
+    </li>
+    <li class="impuls-note">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="9cqDJ1AsJXg" data-title="Why you don&#x27;t have to reach your goals">
+        <img class="impuls-cover" src="../../assets/impulse/gunther-schmidt-ziele.jpg" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “Why you don&#x27;t have to reach your goals”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">Why you don&#x27;t have to reach your goals</h2>
+      <p class="impuls-g"><a href="https://gunther-schmidt.net/" target="_blank" rel="noopener">Gunther Schmidt</a> · Specialist in psychosomatic medicine and psychotherapy, founder of the Milton Erickson Institute Heidelberg</p>
+      <p class="impuls-lern">“Goals should above all do one thing: get us moving.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=9cqDJ1AsJXg" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <a class="impuls-btn impuls-btn--gestrichelt" href="../../folgen/66-mut-beginnt-wenn-gewissheit-endet-mit-gunther-schmidt/">Full episode (in German)</a>
+      </div>
+    </li>
+    <li class="impuls-note impuls-note--pink">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="UG6KuRfTs40" data-title="Humor at work: competence first, then comedy">
+        <img class="impuls-cover" src="../../assets/impulse/knacki-deuser-humor-im-business.jpg" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “Humor at work: competence first, then comedy”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">Humor at work: competence first, then comedy</h2>
+      <p class="impuls-g"><a href="https://kj-deuser.de/" target="_blank" rel="noopener">Knacki Deuser</a> · Comedian, keynote speaker and business coach</p>
+      <p class="impuls-lern">“Stay on your topic, show your competence first, and only then be friendly. A smile makes the impression stick.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=UG6KuRfTs40" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <span class="impuls-btn impuls-btn--aus" aria-disabled="true">Episode coming soon</span>
+      </div>
+    </li>
+    <li class="impuls-note">
+      <span class="impuls-tape" aria-hidden="true"></span>
+      <div class="impuls-video" data-impuls-video="_UHdl69fDt8" data-title="60 seconds against stress?">
+        <img class="impuls-cover" src="../../assets/impulse/lukas-irmler-60-sekunden.png" alt="" width="640" height="360" loading="lazy">
+        <button type="button" class="impuls-play" data-impuls-load aria-label="Load and play video “60 seconds against stress?”">
+          <span class="kreis" aria-hidden="true"></span>
+          <span class="hinweis">Load video · data is sent to YouTube only after you click</span>
+        </button>
+      </div>
+      <h2 class="impuls-t">60 seconds against stress?</h2>
+      <p class="impuls-g"><a href="https://www.lukas-irmler.com/" target="_blank" rel="noopener">Lukas Irmler</a> · Professional slackliner and speaker</p>
+      <p class="impuls-lern">“Smile in the mud: 60 seconds, and your brain thinks everything is fine.”</p>
+      <p class="impuls-g">Translation from the German original</p>
+      <div class="impuls-btns">
+        <a class="impuls-btn" href="https://www.youtube.com/watch?v=_UHdl69fDt8" target="_blank" rel="noopener">Watch the impulse on YouTube</a>
+        <span class="impuls-btn impuls-btn--aus" aria-disabled="true">Episode coming soon</span>
+      </div>
+    </li>
+</ul>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-top">
+    <p class="foot-mark">VUCA Blaster</p>
+    <p class="foot-claim">The world is complex. We see room to shape it.</p>
+    <ul class="foot-links">
+      <li><a href="https://open.spotify.com/show/3OQW0akZgxBxK4AWFQSKtf">Spotify</a></li>
+      <li><a href="https://podcasts.apple.com/de/podcast/vuca-blaster/id1541461336">Apple Podcasts</a></li>
+      <li><a href="https://www.deezer.com/show/2000202">Deezer</a></li>
+      <li><a href="https://music.amazon.de/podcasts/3eb46224-be51-446b-a8b1-cc0ab2cd83b0/vuca-blaster">Amazon Music</a></li>
+      <li><a href="https://www.linkedin.com/showcase/vucablaster/">LinkedIn</a></li>
+    </ul>
+  </div>
+  <p class="foot-legal">© 2020–2026 VUCA Blaster · <a href="../../impressum/">Impressum</a> · <a href="../../datenschutz/">Datenschutz</a></p>
+</footer>
+
+</div>
+<script>
+(function () {
+  document.querySelectorAll('[data-impuls-video]').forEach(function (box) {
+    var id = box.getAttribute('data-impuls-video');
+    var btn = box.querySelector('[data-impuls-load]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1';
+      f.title = box.getAttribute('data-title') || 'Video';
+      f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    });
+  });
+})();
+</script>
+</body>
+</html>
