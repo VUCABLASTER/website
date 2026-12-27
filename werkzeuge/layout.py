@@ -78,13 +78,26 @@ def nav_items(pre, lang='de'):
       <li><a href="{kontakt}"{spy("kontakt")}>Kontakt</a></li>'''
 
 
+def sprachschalter(pre, lang, alt):
+    """Sprachwahl als Text: jede Sprache in ihrem eigenen Namen, die aktuelle Sprache ist markiert (aria-current).
+    Ohne Flaggen, weil Flaggen Länder zeigen, nicht Sprachen. alt = relativer Weg zur Startseite der anderen Sprache."""
+    if lang == 'en':
+        de_href, en_href = alt, pre + 'en/'
+    else:
+        de_href, en_href = (pre or './'), alt
+    de_cur = ' aria-current="true"' if lang == 'de' else ''
+    en_cur = ' aria-current="true"' if lang == 'en' else ''
+    return (f'<nav class="lang-switch" aria-label="Sprache wählen">\n'
+            f'  <a href="{de_href}" lang="de" hreflang="de"{de_cur}>Deutsch</a>\n'
+            f'  <a href="{en_href}" lang="en" hreflang="en"{en_cur}>English</a>\n'
+            f'</nav>\n')
+
+
 def header(pre, strip=True, lang='de', alt=None):
     """alt = relativer Link auf dieselbe Seite in der anderen Sprache. Ohne alt kein Sprachwechsel."""
     t = TEXTE[lang]
     home = pre + 'en/' if lang == 'en' else (pre if pre else './')
-    andere = 'de' if lang == 'en' else 'en'
-    wechsel = (f'  <a class="lang-switch" href="{alt}" lang="{andere}" hreflang="{andere}">{andere.upper()}</a>\n'
-               if alt else '')
+    wechsel = sprachschalter(pre, lang, alt) if alt else ''
     return f'''<a class="skip" href="#inhalt">{t["skip"]}</a>
 <div class="page">
 {leiste(pre) if strip else ''}
@@ -99,7 +112,7 @@ def header(pre, strip=True, lang='de', alt=None):
 '''
 
 
-def footer(pre, lang='de'):
+def footer(pre, lang='de', alt=None):
     # Impressum und Datenschutz bleiben deutsch (Rechtstexte werden nicht übersetzt) und liegen unter der Wurzel.
     return f'''<footer class="site-foot">
   <div class="foot-top">
@@ -113,6 +126,7 @@ def footer(pre, lang='de'):
       <li><a href="{LINKEDIN}">LinkedIn</a></li>
     </ul>
   </div>
+  {sprachschalter(pre, lang, alt) if alt else ''}
   <p class="foot-legal">© 2020–2026 VUCA Blaster · <a href="{pre}impressum/">Impressum</a> · <a href="{pre}datenschutz/">Datenschutz</a></p>
 </footer>
 
